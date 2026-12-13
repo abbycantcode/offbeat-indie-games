@@ -1,3 +1,4 @@
+import { mountPad, touchGuide, landscapeHint, touchUI } from './touch.js';
 import { qualityBudget } from './quality.js';
 import { readSave } from './save.js';
 import { entriesFor, mountSpecimen, studySpecies } from './journal.js';
@@ -71,12 +72,18 @@ let gear,
   requestId = 0,
   from = 'home',
   selected = 0;
-let keys = {},
-  look = null,
-  stick = null,
+const keys = {};
+let look = null,
   wasLocked = false,
   lastMouse = null;
-const coarse = matchMedia('(pointer:coarse)').matches;
+const pad = touchUI ? mountPad(keys, (key) => s.action(key), turn) : null;
+if (touchUI) {
+  matchMedia('(orientation: portrait)').addEventListener('change', (event) => {
+    if (view !== 'play') return;
+    if (event.matches) pause();
+    else clearInputs();
+  });
+}
 const rand = rng(831);
 for (let i = 0; i < 74; i++) {
   const particle = document.createElement('i'),
@@ -100,11 +107,10 @@ function updateSound() {
   b.setAttribute('aria-pressed', pref.audio);
 }
 function clearInputs() {
-  keys = {};
+  pad?.reset();
+  for (const key of Object.keys(keys)) delete keys[key];
   lastMouse = null;
   look = null;
-  stick = null;
-  $('stick').firstElementChild.style.transform = 'none';
 }
 function closeBook(restore = true) {
   if (!journalModel) return;
@@ -124,7 +130,8 @@ function page(name, html) {
   $('hud').hidden = true;
   $('utils').hidden = ['chart', 'loading'].includes(name);
   screen.className = name;
-  panel.innerHTML = html;
+  const hint = touchUI && ['home', 'brief', 'pause'].includes(name) ? landscapeHint : '';
+  panel.innerHTML = name === 'home' ? html + hint : hint + html;
   screen.scrollTop = 0;
   panel.focus({ preventScroll: true });
   $('hit').style.opacity = '0';
@@ -209,8 +216,8 @@ function brief(i) {
       (progress.logs?.[i] && d.log
         ? '<div class="brief"><b>Recovered · ' + d.log[3] + '</b>“' + d.log[4] + '”</div>'
         : '') +
-      (coarse
-        ? '<p>Drag to look. Swim with the left pad. Use the arrows to change depth. Hold Use to draw air. Tap Beam to fire.</p>'
+      (touchUI
+        ? touchGuide()
         : '<p><kbd>W A S D</kbd> Swim &nbsp; <kbd>Mouse / arrows</kbd> Look &nbsp; <kbd>Space</kbd> Rise &nbsp; <kbd>Q</kbd> Dive<br><kbd>E</kbd> Use / borrow &nbsp; <kbd>X</kbd> Return air &nbsp; <kbd>M</kbd> Chart<br><kbd>Click / F</kbd> Pulse beam &nbsp; <kbd>Shift</kbd> Burst &nbsp; <kbd>C</kbd> Silent</p>') +
       cta(primary('begin', 'Enter water'), button('manual', 'Field manual', 'secondary')),
   );
@@ -222,29 +229,48 @@ function manual() {
       tag('Municipal diving service') +
       layout(
         'Field manual',
-        '<p>Follow the mint diamond. Swim within 3.8 m of a station to work it. At a pressure valve, tap Use twice on separate passes through green. Wrong timing costs air.</p>',
+        '<p>Follow the mint diamond. Swim within 3.8 m of a station to work it. At a pressure valve, tap ' +
+          (touchUI ? 'the hand' : 'E') +
+          ' twice on separate passes through green. Wrong timing costs air.</p>',
       ) +
-      '<div class="bindings">' +
-      [
-        ['W A S D', 'Swim'],
-        ['Mouse / ↑ ↓ ← →', 'Look'],
-        ['Space / Q', 'Rise / sink'],
-        ['Shift', 'Burst swim'],
-        ['C', 'Swim quietly'],
-        ['Click / F', 'Pulse beam'],
-        ['V', 'Vent decoy · 8 s'],
-        ['R', 'Sonar'],
-        ['E', 'Use / draw air'],
-        ['X', 'Give air back'],
-        ['M', 'District chart'],
-        ['J', 'Wildlife journal'],
-        ['1 2 3', 'Play a note'],
-        ['Esc / P', 'Pause'],
-      ]
-        .map(([k, t]) => '<span>' + t + '<kbd>' + k + '</kbd></span>')
-        .join('') +
-      '</div>' +
-      '<p>A coral reticle marks a threat. Click or press F to fire the visor beam. Stingers and Rakers dissolve in one pulse. Lantern maws need two hits. Each charge takes 4.5 seconds to return. The noise draws other hunters.</p><p>Watch an animal through the reticle to log it. Identify three different species in one dive to repair one seal and refill the beam.</p><p>The white cross marks a recorder. Recover it to read a message and repair one seal. It also alerts nearby hunters.</p><p>Hold Use at an amber wheel. Flow stops at 16 s. Release and hold again to take the family’s reserve. If you return enough air before leaving, their light stays on. Empty the tank and the pipe calls the hunters.</p><div class="brief"><span>Open the chart to pin a home. Sonar reveals hunters for five seconds and draws them to your position. Press V to shed a bubble decoy for 8 s of air. Hunters follow it for 6 s. Break sight behind a building, hold C and swim quietly.</span><span>A bite costs 13 s and one seal. A sting costs 7 s and one seal. The third hit ends the dive. Move the mouse to look. If you reach the edge, leave the pointer there to keep turning. Arrow keys also turn the view.</span></div>',
+      (touchUI
+        ? touchGuide()
+        : '<div class="bindings">' +
+          [
+            ['W A S D', 'Swim'],
+            ['Mouse / ↑ ↓ ← →', 'Look'],
+            ['Space / Q', 'Rise / sink'],
+            ['Shift', 'Burst swim'],
+            ['C', 'Swim quietly'],
+            ['Click / F', 'Pulse beam'],
+            ['V', 'Vent decoy · 8 s'],
+            ['R', 'Sonar'],
+            ['E', 'Use / draw air'],
+            ['X', 'Give air back'],
+            ['M', 'District chart'],
+            ['J', 'Wildlife journal'],
+            ['1 2 3', 'Play a note'],
+            ['Esc / P', 'Pause'],
+          ]
+            .map(([k, t]) => '<span>' + t + '<kbd>' + k + '</kbd></span>')
+            .join('') +
+          '</div>') +
+      '<p>A coral reticle marks a threat. ' +
+      (touchUI
+        ? 'Drag the fire button to aim as you shoot. Each lit arc is one charge. '
+        : 'Click or press F to fire the visor beam. ') +
+      'Stingers and Rakers dissolve in one pulse. Lantern maws need two hits. Each charge takes 4.5 seconds to return. The noise draws other hunters.</p>' +
+      '<p>Watch an animal through the reticle to log it. Identify three different species in one dive to repair one seal and refill the beam. A white cross marks a recorder. Recovering it patches one seal and attracts hunters.</p>' +
+      '<p>At an amber wheel, ' +
+      (touchUI
+        ? 'hold the hand icon to borrow air. Hold the curved arrow to give it back.'
+        : 'hold E to borrow air. Hold X to give it back.') +
+      ' Flow stops at 16 s. Release and hold again to take the family’s reserve. If you return enough air before leaving, their light stays on. Empty the tank and the pipe calls the hunters.</p>' +
+      '<div class="brief"><span>Open the chart to pin a home. Sonar reveals hunters for five seconds and draws them to your position. A bubble decoy costs 8 s of air and distracts hunters for 6 s. Break sight behind a building and swim quietly.</span><span>A bite costs 13 s and one seal. A sting costs 7 s and one seal. The third hit ends the dive.</span>' +
+      (touchUI
+        ? '<span>Burst and silent swimming stay on until you tap again, switch modes or pause. The hand appears within reach of a coupling. At the choir bell, tap the notes in order.</span>'
+        : '<span>Move the mouse to look. If you reach the edge, leave the pointer there to keep turning. Arrow keys also turn the view.</span>') +
+      '</div>',
   );
 }
 function settings() {
@@ -467,7 +493,7 @@ function endScreen(reason) {
           ? 'Fill your tank before lifting the seal. Take a direct route to the turbine.'
           : reason === 'Jellyfish sting'
             ? 'Move above the jellyfish. The filaments hang three metres below their bells.'
-            : 'A hunter can hear a burst swim from across a street. Break line of sight and go quiet. Hold C to dim the suit and move quietly.';
+            : 'A hunter can hear a burst swim from across a street. Break line of sight. Switch to silent swimming to dim your suit.';
     page(
       'ending',
       tag(s.d.name + '  /  Signal lost') +
@@ -500,7 +526,7 @@ function onEvent(k, msg, n) {
   );
 }
 function capture() {
-  if (coarse || !canvas.requestPointerLock || document.pointerLockElement) return;
+  if (touchUI || !canvas.requestPointerLock || document.pointerLockElement) return;
   try {
     canvas.requestPointerLock()?.catch(() => {});
   } catch {}
@@ -527,8 +553,8 @@ function setup(i) {
     world.cast(root);
     hud = new Instruments(s);
     hud.say(
-      coarse
-        ? 'Swipe to look · Tap Beam to fire'
+      touchUI
+        ? 'Swipe to look · Drag the fire button to aim'
         : 'Mouse or arrows to look · Click or F to fire · M for chart',
       7,
     );
@@ -600,6 +626,7 @@ function frame(now) {
     pref.bob ? 1 : 0,
   );
   hud.update(c);
+  pad?.update(s);
   requestId = requestAnimationFrame(frame);
 }
 function action(id) {
@@ -741,7 +768,7 @@ document.addEventListener('pointerlockchange', () => {
 });
 function turn(dx, dy) {
   if (view !== 'play') return;
-  const gain = pref.sensitivity * (coarse ? 0.005 : 0.00236);
+  const gain = pref.sensitivity * (touchUI ? 0.005 : 0.00236);
   s.yaw += dx * gain;
   s.pitch = clamp(s.pitch - dy * gain, -1.535, 1.535);
 }
@@ -751,7 +778,7 @@ document.addEventListener('mousemove', (e) => {
     turn(e.movementX, e.movementY);
     return;
   }
-  if (look || e.sourceCapabilities?.firesTouchEvents) return;
+  if (touchUI || look || e.sourceCapabilities?.firesTouchEvents) return;
   // Uncaptured mice still control the view without holding any button.
   // The outer strip keeps turning past the edge of an embedded viewport.
   const dx = lastMouse ? e.clientX - lastMouse.x : e.movementX || 0;
@@ -778,14 +805,10 @@ canvas.addEventListener('pointerdown', (e) => {
     }
     return;
   }
+  if (look) return;
   look = { id: e.pointerId, x: e.clientX, y: e.clientY };
   canvas.setPointerCapture(e.pointerId);
 });
-$('stick').onpointerdown = (e) => {
-  const b = $('stick').getBoundingClientRect();
-  stick = { id: e.pointerId, x: b.x + b.width / 2, y: b.y + b.height / 2 };
-  $('stick').setPointerCapture(e.pointerId);
-};
 document.addEventListener('pointermove', (e) => {
   if (view !== 'play' || document.pointerLockElement) return;
   if (look?.id === e.pointerId) {
@@ -793,32 +816,11 @@ document.addEventListener('pointermove', (e) => {
     look.x = e.clientX;
     look.y = e.clientY;
   }
-  if (stick?.id === e.pointerId) {
-    keys.forward = clamp((stick.y - e.clientY) / 39, -1, 1);
-    keys.side = clamp((e.clientX - stick.x) / 39, -1, 1);
-    $('stick').firstElementChild.style.transform =
-      'translate(' + keys.side * 33 + 'px,' + -keys.forward * 33 + 'px)';
-  }
 });
-$('pads').onpointerdown = (e) => {
-  const k = e.target.dataset.key;
-  if (!k || view !== 'play') return;
-  e.preventDefault();
-  e.target.setPointerCapture(e.pointerId);
-  keys[k] = true;
-  s.action(k);
-};
-for (const type of ['pointerup', 'pointercancel'])
+for (const type of ['pointerup', 'pointercancel', 'lostpointercapture'])
   document.addEventListener(type, (e) => {
     if (e.pointerType === 'mouse') keys.Fire = false;
-    if (e.target.dataset.key) keys[e.target.dataset.key] = false;
     if (look?.id === e.pointerId) look = null;
-    if (stick?.id === e.pointerId) {
-      keys.forward = 0;
-      keys.side = 0;
-      stick = null;
-      $('stick').firstElementChild.style.transform = 'none';
-    }
   });
 window.addEventListener('blur', () => {
   if (view === 'play') pause();

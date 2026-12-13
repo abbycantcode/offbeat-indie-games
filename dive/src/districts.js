@@ -143,7 +143,7 @@ export const districts = [
     story:
       'The parish recorded its last distress call on three hydrophones. Retrieve the notes and play them back at the bell. The keeper heard her own funeral through these pipes.',
     hazard:
-      'Lantern maws sense your suit. Hold C to go dark. Two pulses will break through their shells. The hydrophones transmit a different code each dive.',
+      'Lantern maws sense your suit. Swim silently to dim the suit. Two pulses will break through their shells. The hydrophones transmit a different code each dive.',
     spawn: [0, 9, 84],
     bell: [4, 13, 59],
     jobs: [

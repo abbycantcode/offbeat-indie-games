@@ -361,8 +361,8 @@ export class Dive {
       .addScaledVector(sight, forward)
       .clampLength(0, 1);
     const moving = movement.lengthSq() > 0.01,
-      fast = moving && (keys.ShiftLeft || keys.ShiftRight),
-      quiet = keys.KeyC && !fast;
+      fast = moving && (keys.ShiftLeft || keys.ShiftRight || keys.swimMode === 'ShiftLeft'),
+      quiet = (keys.KeyC || keys.swimMode === 'KeyC') && !fast;
     this.mode = fast ? 'Burst' : quiet ? 'Silent' : moving ? 'Swim' : 'Drift';
     this.noise = fast ? 43 : quiet ? 4 : moving ? 16 : 7;
     const docked = this.near && (keys.KeyE || keys.KeyX) && !moving;

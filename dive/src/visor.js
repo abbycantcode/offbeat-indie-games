@@ -1,6 +1,8 @@
 import { Vector3 } from 'three';
 import { AIR, RESERVE, TANK, notes, clamp, rng } from './districts.js';
-const touch = matchMedia('(pointer:coarse)').matches;
+import { glyph, touchUI } from './touch.js';
+const use = touchUI ? glyph('KeyE') : '<kbd>E</kbd>';
+const give = touchUI ? glyph('KeyX') : '<kbd>X</kbd>';
 // Generate the two impact patterns only once. Thin reflected edges sit one
 // pixel away from the dark fissures, leaving the centre of the mask clear.
 function fracture(seed) {
@@ -254,18 +256,16 @@ export class Instruments {
       if (air)
         html += danger
           ? s.pastReserve
-            ? 'Release, then hold <kbd>E</kbd> to drain reserve'
-            : '<kbd>E</kbd> Drain reserve'
-          : 'Hold <kbd>E</kbd> Borrow air';
+            ? 'Release, then hold ' + use + ' to drain reserve'
+            : use + ' Drain reserve'
+          : 'Hold ' + use + ' Borrow air';
       else html += 'Flooded';
-      html += ' &nbsp; <kbd>X</kbd> Return air';
+      html += ' &nbsp; ' + give + ' Return air';
     } else if (near) {
       html = '<strong>' + near.name + '</strong>';
       if (near.type === 'valve')
         html +=
-          '<kbd>E</kbd> Stop inside green · ' +
-          near.progress +
-          '/2<div class="meter dial"><i></i></div>';
+          use + ' Stop inside green · ' + near.progress + '/2<div class="meter dial"><i></i></div>';
       else if (near.type === 'code')
         html +=
           'Repeat the call · ' +
@@ -276,12 +276,12 @@ export class Instruments {
             .join('');
       else
         html +=
-          'Hold <kbd>E</kbd> ' +
+          'Hold ' +
+          use +
+          ' ' +
           (near.cache ? 'Recover tape & patch suit' : near.verb) +
           '<div class="meter"><i></i></div>';
     }
-    if (touch)
-      html = html.replace('<kbd>E</kbd>', '<kbd>Use</kbd>').replace('<kbd>X</kbd>', '<kbd>Give</kbd>');
     set('prompt', html);
     if (near) {
       const bar = $('prompt').querySelector('.meter i');

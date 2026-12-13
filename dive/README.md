@@ -23,9 +23,20 @@ The chart pauses the simulation. Choose an amber home to pin its wheel or the wh
 | J | Open or close the wildlife journal. Use left and right arrows to turn pages |
 | P / Escape | Pause |
 
-Mouse look starts when you enter the water. No button needs to be held. If the browser leaves the cursor visible, move it to an edge to keep turning. Touch users have a swim pad, swipe look and action buttons including Beam. Landscape gives more room. Auto resolution adapts to frame time. Choose a fixed percentage in Settings if you prefer a constant image size. Turn off camera sway to reduce movement in the view.
+Mouse look starts when you enter the water. No button needs to be held. If the browser leaves the cursor visible, move it to an edge to keep turning. Auto resolution adapts to frame time. Choose a fixed percentage in Settings if you prefer a constant image size. Turn off camera sway to reduce movement in the view.
 
-Cruise at about 6.35 m/s. Burst reaches 10.8 m/s and burns through air quickly. Silent swimming at 3.25 m/s helps you slip past hunters. The suit glides briefly when you stop kicking. Let go of the movement keys as you reach a coupling to brake, then hold E to stay steady against the current.
+Cruise at about 6.35 m/s. Burst reaches 10.8 m/s and burns through air quickly. Silent swimming at 3.25 m/s helps you slip past hunters. The suit glides briefly when you stop kicking. Stop swimming as you reach a coupling to brake. Hold E or the hand icon to stay steady against the current.
+
+### Touch controls
+
+Turn your phone sideways for more room. Turning it upright during a dive pauses the game and stops the oxygen clock. You can resume in either orientation.
+
+- Steer with the left stick. Swipe across open water to look. Hold either end of the rocker to rise or sink, or slide between them.
+- Tap the crosshair to fire. Hold to repeat and drag to aim. Each lit arc is one charge.
+- Tap the double chevron for burst speed or the crossed speaker to swim silently. Tap again to switch off. Choosing one cancels the other. Pausing clears both.
+- Tap the radio waves for sonar or the bubbles to release a decoy. Numbers count down until each is ready again.
+- At a coupling, hold the hand to work or borrow. At a pressure valve, tap the hand on two separate passes through green. Hold the curved arrow to return air to a home.
+- Use the folded map to pin a destination. The pause menu includes the wildlife journal and an illustrated field manual.
 
 ### Hunters and wildlife
 

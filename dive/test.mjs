@@ -100,6 +100,16 @@ const tick = (s, keys, n) => {
   const cruise = swim({ KeyW: true }, 2),
     burst = swim({ KeyW: true, ShiftLeft: true }, 2),
     quiet = swim({ KeyW: true, KeyC: true }, 2);
+  const latched = { forward: 1, swimMode: 'ShiftLeft' };
+  const padDive = swim(latched, 2);
+  assert.equal(padDive.distance, burst.distance);
+  assert.equal(padDive.air, burst.air);
+  latched.swimMode = 'KeyC';
+  tick(padDive, latched, 1);
+  assert.equal(padDive.mode, 'Silent');
+  latched.swimMode = null;
+  tick(padDive, latched, 1);
+  assert.equal(padDive.mode, 'Swim');
   assert(cruise.distance > 11.5 && cruise.distance < 12.6);
   assert(burst.distance > 19 && burst.distance < 21.6);
   assert(quiet.distance > 5.7 && quiet.distance < 6.45);

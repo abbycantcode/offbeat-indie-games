@@ -10,9 +10,11 @@ Repair the air lines in four districts. Each of the 29 households has a reserve.
 
 ## First dive
 
-On a desktop browser with WebGL 2, choose **Start dive** and **Enter water**. Headphones help you hear what’s behind you. Touch controls work best in landscape.
+In a browser with WebGL 2, choose **Start dive** and **Enter water**. Headphones help you hear what’s behind you.
 
-Swim with WASD. Move the mouse or use the arrow keys to look around. Space takes you up and Q takes you down. The diamond points to the next relay. Hold E by an amber wheel to borrow air. Release at 16 seconds to leave the family its reserve.
+**On a phone**, turn it sideways. Steer with the left stick and swipe to look. The rocker changes depth. Hold the crosshair to fire and drag it to aim. The [touch controls](dive/README.md#touch-controls) include a hand that appears near a valve.
+
+**On a keyboard**, swim with WASD. Move the mouse or use the arrow keys to look around. Space takes you up and Q takes you down. The diamond points to the next relay. Hold E by an amber wheel to borrow air. Release at 16 seconds to leave the family its reserve.
 
 Press M to pause and mark a house on the chart. The field manual in the pause menu covers sonar, pulses and decoys. The wildlife journal opens with J.
 
