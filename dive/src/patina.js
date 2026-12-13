@@ -15,7 +15,7 @@ export function archaeology(world, d, index, root, homes, shine, block) {
   const random = rng(d.seed + 631),
     f = (a, b) => a + random() * (b - a);
   const mat = world.material,
-    actors = [];
+    labels = [];
   let b = new Batch();
   function flush() {
     b.mesh(mat, root);
@@ -55,27 +55,6 @@ export function archaeology(world, d, index, root, homes, shine, block) {
   function home(h) {
     const { x, y, z } = h.p,
       front = z - 2.5;
-    // A real figure between the waterline and the exterior window mullions.
-    const body = new Batch();
-    const shade = 0x221812;
-    body.ball(0, 0.35, 0, 0.176, 0.256, 0.144, shade, 8, -0.13, 0, -0.13);
-    body.ball(-0.02, -0.32, 0, 0.351, 0.56, 0.128, shade, 8);
-    body.tube(0, 0.085, 0, 0.105, 0.21, shade, 8);
-    body.bar(new V(0.16, -0.1, 0.01), new V(0.46, 0.043, 0.05), 0.088, shade, 8);
-    body.bar(new V(0.46, 0.043, 0.05), new V(0.47, 0.4, 0.06), 0.061, shade, 8);
-    body.ball(0.47, 0.408, 0.063, 0.072, 0.101, 0.057, shade, 8);
-    for (let j = 0; j < 5; j++) {
-      body.bar(
-        new V(0.41 + j * 0.03, 0.43, 0.078),
-        new V(0.36 + j * 0.055, 0.593 + 0.04 * Math.sin(j), 0.077),
-        0.013,
-        shade,
-        8,
-      );
-    }
-    let person = body.mesh(mat, root);
-    person.position.set(x + 1.29, y + 0.75, front + 0.584);
-    actors.push({ home: h, person, pos: person.position.clone() });
     // Veranda railing, louvres, rusty drain clamps, air hoses.
     for (let sign of [-1, 1]) {
       for (let i = 0; i <= 11; i++) {
@@ -136,7 +115,7 @@ export function archaeology(world, d, index, root, homes, shine, block) {
     const label = new T.Mesh(new T.PlaneGeometry(1.21, 0.305), new T.MeshBasicMaterial({ map: tex }));
     label.position.set(x, y - 0.92, z + 0.465);
     root.add(label);
-    actors.at(-1).label = label;
+    labels.push(label);
     flush();
   }
   if (typeof document !== 'undefined') homes.forEach(home);
@@ -296,13 +275,7 @@ export function archaeology(world, d, index, root, homes, shine, block) {
   const animate = landmarks(mat, root, index, shine, block);
   return (s, t) => {
     animate(t, s);
-    for (const { home, person, pos, label } of actors) {
-      const dist = s.p.distanceTo(pos);
-      label.visible = dist < 22;
-      person.position.y = pos.y + 0.054 * Math.sin(t * 1.17 + pos.x);
-      person.rotation.z = 0.046 * Math.cos(t + pos.x);
-      person.visible = home.air > 0;
-    }
+    for (const label of labels) label.visible = s.p.distanceToSquared(label.position) < 22 ** 2;
   };
   function rustColor() {
     return random() > 0.5 ? 0x694632 : 0x485152;

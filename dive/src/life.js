@@ -450,8 +450,10 @@ export function seaLife(world, d, index, root, state) {
   // Each plume rises out of a physical coupling, past the bell and towards the surface.
   const particles = [],
     seeds = [];
+  const perVent = 56;
+  const flow = new Float32Array(state.homes.length).fill(1);
   for (const p of [...state.homes, ...state.jobs]) {
-    for (let i = 0; i < 56; i++) {
+    for (let i = 0; i < perVent; i++) {
       particles.push(p.p.x + rand() - 0.5, p.p.y, p.p.z + rand());
       seeds.push(rand());
     }
@@ -474,9 +476,11 @@ export function seaLife(world, d, index, root, state) {
         bait: { value: state.bait },
         age: { value: 100 },
         offset: { value: vents },
+        flow: { value: flow },
       },
       blending: T.AdditiveBlending,
       vertexShader: `uniform float time,age,offset;uniform vec3 bait;attribute float seed;varying float fade;
+ uniform float flow[${flow.length}];
  void main(){
   float y=mod(seed*15.+time*(1.3+seed*.52),15.);
   vec3 p=position+vec3(sin(y+time+seed*8.)*.41+y*.084,y,.21*cos(y+seed*13.));
@@ -486,6 +490,8 @@ export function seaLife(world, d, index, root, state) {
   }
   vec4 v=viewMatrix*vec4(p,1.);
   fade=(1.-smoothstep(0.,46.,-v.z))*(1.-smoothstep(10.,15.,y));
+  int vent=gl_VertexID/${perVent};
+  if(vent<${flow.length})fade*=flow[vent];
   if(jet)fade*=1.-smoothstep(5.,7.,age);
   gl_Position=projectionMatrix*v;gl_PointSize=clamp((37.+seed*61.)/max(.1,-v.z),1.,18.);
  }`,
@@ -496,6 +502,7 @@ export function seaLife(world, d, index, root, state) {
   root.add(bubbles);
   return function move(t, dt) {
     bubbles.material.uniforms.age.value = t - state.vent;
+    for (let i = 0; i < flow.length; i++) flow[i] = Math.min(1, state.homes[i].air / 8);
     const eye = state.p;
     ecology.move(t, dt);
     reef(eye);

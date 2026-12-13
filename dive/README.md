@@ -48,7 +48,11 @@ Hold a harmless animal in the reticle for just under a second from within 29 met
 
 ### Survival
 
-Your 90-second tank drains more rapidly as you swim. Homes start with 44 seconds. The valve closes automatically at 16 seconds. Release and hold again to draw from the family's reserve. A home below 16 seconds counts against the ending. Emptying it completely calls nearby hunters. Restoring the reserve before ringing the bell saves the household.
+Your tank holds 90 seconds. Swimming uses air faster than drifting. Each home starts with 44 seconds. Watch the water rise as you draw air. At 16 seconds the valve closes and someone knocks twice. Let go and hold again to take their reserve.
+
+Emptying a home calls nearby hunters. The first time you do it, two large gold-rimmed bubbles escape on opposite sides of the valve. Swim through them within 45 seconds. Each gives **10 seconds of air** and stays in the water until there's room for all ten in your tank or it expires. Small bubbles and decoys give no air.
+
+Restore at least 16 seconds before ringing the bell to save a household. The dive log records every resident you drained, even those you helped afterwards. Draining the same home twice earns no more bubbles. At the end of each dive, the number of names on the list determines your title. The list resets on retry or when you enter a new district.
 
 A sting costs 7 seconds and one suit seal. A bite costs 13 seconds and one seal. Lose all three seals or run out of air and you restart the district. The optional recorder in each district can patch one damaged seal once per crossing. The noise of playing it attracts hunters. Its text is saved in the district briefing.
 
@@ -72,7 +76,7 @@ Build from the [repository root](../README.md#run-locally). Deploy only the cont
 ## Adding a district
 
 1. Append an entry in [districts.js](src/districts.js). Keep the existing order so saved district numbers remain valid. Choose a unique seed, water colour, visibility, light, depth, optional current, spawn and bell position. Coordinates are metres east, up from the seabed and south. Horizontal bounds are −100 to 100. The suit can rise to 24.5 m above the nominal floor.
-2. Place home valves, hunters, a jellyfish count and optional recorder. Each hunter takes `[x, y, z, patrol radius, completed jobs before waking]`. Omit the last value to start it awake. Each home extends to the north of its coupling. Keep a clear approach on its south side. Check for overlapping footprints, including the bell gantry.
+2. Place home valves, hunters, a jellyfish count and optional recorder. Each hunter takes `[x, y, z, patrol radius, completed jobs before waking]`. Omit the last value to start it awake. Each home takes `[x, y, z, flat number, resident name]` and extends north of its coupling. Keep the south approach clear and allow five metres on each side for the bubbles. Check for overlapping footprints, including the bell gantry.
 3. Add ordered jobs. Relay, valve, tone, seal and pump stations have existing behaviours in [sim.js](src/sim.js). Finish with an exit at the bell, or a code after three tone jobs. Keep a seal and its pump in the same crossing. New task types also need prompts in [visor.js](src/visor.js).
 4. Set up district scenery and collision bounds in [city.js](src/city.js), [landmarks.js](src/landmarks.js), [reef.js](src/reef.js) and [patina.js](src/patina.js). Indices above one use light-sensitive hunters. Check [life.js](src/life.js) and [sim.js](src/sim.js) together when changing predator behaviour.
 5. Match animal names in [creatures.js](src/creatures.js) and [journal.js](src/journal.js). Keep journal hazards after the harmless entries and update the species count in the journal and the menu. [resonance.js](src/resonance.js) handles observation, targeting and damage. [equipment.js](src/equipment.js) draws the visor pulse.

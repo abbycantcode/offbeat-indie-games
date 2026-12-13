@@ -1678,3 +1678,229 @@ a.primary {
     letter-spacing: 0;
   }
 }
+
+/* Keep the chamber visible while operating the valve. */
+#hud.at-home #prompt {
+  top: auto;
+  bottom: 15%;
+  transform: translateX(-50%);
+  background: #021215e8;
+  padding: 9px 20px;
+  font-size: 15px;
+}
+.at-home #reticle:not([data-state='hostile']) i {
+  opacity: 0;
+}
+.at-home #prompt strong {
+  margin: 0;
+  color: var(--gold);
+}
+.at-home .meter {
+  margin: 6px 0;
+}
+.at-home .meter::after {
+  content: '';
+  position: absolute;
+  top: -2px;
+  left: 36.36%;
+  height: 9px;
+  border-left: 2px solid white;
+}
+#hud.at-home #message {
+  top: auto;
+  bottom: 8%;
+  font-size: 14px;
+}
+#message:not(:empty) {
+  text-shadow:
+    0 1px 4px #000,
+    0 0 8px #020a0b;
+}
+.ending #content {
+  width: min(100%, 720px);
+}
+.report {
+  --accent: var(--sea);
+  margin-top: clamp(16px, 3vh, 32px);
+  border-top: 1px solid var(--line);
+  padding-top: 18px;
+}
+.report.dark {
+  --accent: #ff9c81;
+}
+.verdict,
+.verdict span {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.verdict span {
+  gap: 6px;
+}
+.verdict i {
+  display: block;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  border: 1px solid var(--sea);
+}
+.verdict .empty {
+  border-color: var(--accent);
+  background: var(--accent);
+}
+.report h3 {
+  font-size: clamp(32px, 3.5vw, 52px);
+  color: var(--accent);
+  margin: 7px 0;
+}
+.report p {
+  max-width: 100%;
+  font:
+    italic clamp(16px, 1.35vw, 20px) / 1.38 Georgia,
+    serif;
+}
+.names {
+  margin-top: 5px;
+  color: var(--accent);
+}
+.report dl {
+  display: grid;
+  grid-template-columns: repeat(5, auto);
+  gap: 12px;
+  margin: 21px 0 10px;
+  padding: 14px 0;
+  border-block: 1px solid var(--line);
+}
+.report dl div {
+  display: grid;
+  grid-template-rows: max-content 1fr;
+}
+.report dt,
+.logline {
+  color: var(--smoke);
+  font-size: 14px;
+}
+.report dd {
+  grid-row: 1;
+  margin: 0;
+  font: 32px/1.18 var(--title);
+}
+.report dl div:first-child dd {
+  color: var(--accent);
+}
+.report em {
+  color: var(--gold);
+  font-size: 14px;
+}
+@media (max-width: 630px) {
+  .report dl {
+    grid-template-columns: repeat(3, auto);
+  }
+}
+@media (max-height: 620px) and (orientation: landscape) {
+  #hud.at-home #prompt {
+    bottom: max(4%, env(safe-area-inset-bottom));
+    font-size: 12px;
+    line-height: 1.24;
+    padding: 5px 9px;
+    max-width: min(46vw, 290px);
+  }
+  .at-home .meter {
+    height: 4px;
+    margin: 4px 0;
+  }
+  #hud.at-home #message {
+    top: 23%;
+    bottom: auto;
+    max-width: 45vw;
+    width: fit-content;
+    font-size: 12px;
+    line-height: 1.25;
+    padding: 1px 5px;
+    background: #031619af;
+  }
+  #hud.at-home #message:empty {
+    display: none;
+  }
+  #hud.at-home #warning:not(:empty) ~ #message {
+    top: 30%;
+  }
+  #screen.ending {
+    padding: 20px 6vw;
+  }
+  .ending h2 {
+    margin: 6px 0;
+    font-size: 36px;
+  }
+  .ending p,
+  .ending .names,
+  .report dt,
+  .logline {
+    font-size: 13px;
+  }
+  .report {
+    margin-top: 9px;
+    padding-top: 9px;
+  }
+  .report h3 {
+    margin-block: 4px;
+    font-size: 27px;
+  }
+  .report dl {
+    margin: 8px 0 5px;
+    padding: 6px 0;
+  }
+  .report dd {
+    font-size: 24px;
+  }
+  .ending .cta {
+    margin-top: 12px;
+  }
+}
+
+@media (orientation: landscape) and (min-width: 700px) and (max-height: 445px) {
+  #screen.ending {
+    padding: 14px 4vw;
+  }
+  .ending #content {
+    display: grid;
+    grid-template-columns: 34% 1fr;
+    column-gap: 4%;
+    width: 100%;
+    align-items: start;
+  }
+  .ending #content > :is(.tag, h2, p) {
+    grid-column: 1;
+  }
+  .ending .report {
+    grid-area: 1 / 2 / 5 / 3;
+    padding: 0 0 0 4%;
+    margin: 0;
+    border-top: 0;
+    border-left: 1px solid var(--line);
+  }
+  .ending .report dl {
+    gap: 5px;
+    grid-template-columns: repeat(5, 1fr);
+  }
+  .ending .report dt {
+    line-height: 1.25;
+    max-width: 9ch;
+  }
+  .ending .cta {
+    grid-column: 1 / -1;
+    margin-top: 8px;
+    gap: 13px;
+  }
+  .ending .cta button {
+    font-size: 14px;
+    padding: 8px 15px;
+    min-height: 42px;
+  }
+  .ending .report :is(.verdict, h3) {
+    padding-right: 96px;
+  }
+  .ending .report p {
+    max-width: 51ch;
+  }
+}

@@ -2,7 +2,8 @@ import { target, survey } from './src/resonance.js';
 import assert from 'node:assert/strict';
 import { Group, MeshBasicMaterial, Vector3 as V } from 'three';
 import { Dive, overlap } from './src/sim.js';
-import { districts, RESERVE } from './src/districts.js';
+import { districts, RESERVE, TANK } from './src/districts.js';
+import { drift, flood, LIFETIME, reckoning } from './src/breath.js';
 import { city } from './src/city.js';
 import { release } from './src/mesh.js';
 
@@ -11,18 +12,55 @@ const tick = (s, keys, n) => {
   for (let i = 0; i < n; i++) s.step(dt, keys);
 };
 {
-  const dive = new Dive(0);
+  const events = [];
+  const dive = new Dive(0, (event) => events.push(event));
+  dive.hunters.length = dive.jellies.length = 0;
   dive.p.copy(dive.homes[0].p);
   dive.air = 37;
   tick(dive, { KeyE: true }, 240);
   assert.equal(dive.homes[0].air, RESERVE);
   assert.equal(dive.safe, dive.homes.length);
+  assert.equal(dive.bubbles.length, 0);
+  assert.equal(reckoning(dive).title, 'Altruism');
+  dive.step(dt, {});
+  tick(dive, { KeyE: true }, 90);
+  assert(dive.homes[0].air > 0 && dive.homes[0].air < RESERVE);
+  assert.equal(dive.bubbles.length, 0);
+  assert.equal(dive.drained.length, 0);
+  assert.equal(reckoning(dive).title, 'Self-preservation');
+  tick(dive, { KeyE: true }, 20);
+  assert.equal(dive.homes[0].air, 0);
+  assert.equal(dive.safe, dive.homes.length - 1);
+  assert.equal(dive.bubbles.length, 2);
+  assert.equal(dive.drained.length, 1);
+  assert.deepEqual(events, ['knock', 'plea', 'release']);
+  const title = reckoning(dive).title;
+  tick(dive, { KeyX: true }, 152);
+  assert.equal(dive.safe, dive.homes.length);
+  assert.equal(reckoning(dive).title, title);
+  assert.equal(dive.collected, 0);
+  assert.equal(reckoning(dive).names, dive.homes[0].resident);
+  tick(dive, { KeyE: true }, 82);
   dive.step(dt, {});
   tick(dive, { KeyE: true }, 110);
   assert.equal(dive.homes[0].air, 0);
-  assert.equal(dive.safe, dive.homes.length - 1);
-  tick(dive, { KeyX: true }, 152);
-  assert.equal(dive.safe, dive.homes.length);
+  assert.equal(dive.bubbles.length, 2);
+  assert.equal(dive.drained.length, 1);
+  assert.equal(events.at(-1), 'flood');
+  dive.p.copy(dive.bubbles[0].p);
+  dive.air = TANK - 9;
+  dive.step(dt, {});
+  assert.equal(dive.bubbles.length, 2, 'a full tank must not waste a pickup');
+  dive.air = 30;
+  for (const expected of [1, 2]) {
+    const before = dive.air;
+    dive.p.copy(dive.bubbles[0].p);
+    dive.step(dt, {});
+    assert.equal(dive.collected, expected);
+    assert(Math.abs(dive.air - before + dt * 0.81 - 10) < 1e-6);
+    assert.equal(events.at(-1), 'inhale');
+  }
+  assert.equal(dive.bubbles.length, 0);
   dive.action('KeyR');
   let ping = dive.ping;
   tick(dive, {}, 12);
@@ -32,6 +70,23 @@ const tick = (s, keys, n) => {
   idle.air = 4;
   tick(idle, {}, 310);
   assert.equal(idle.end, 'Out of air');
+}
+{
+  const s = new Dive(2);
+  const titles = new Set([reckoning(s).title]);
+  for (const h of s.homes) {
+    h.air = 0;
+    flood(s, h);
+    titles.add(reckoning(s).title);
+  }
+  assert.equal(titles.size, s.homes.length + 1);
+  assert.equal(reckoning(s).title, 'Sadism');
+  assert.equal(s.bubbles.length, 2 * s.homes.length);
+  drift(s, LIFETIME + 1);
+  assert.equal(s.bubbles.length, 0);
+  assert.equal(s.collected, 0);
+  assert.equal(new Dive(2).drained.length, 0);
+  console.log('Air transfers, titles, pickup timing, tank capacity and repeat drains passed');
 }
 {
   const s = new Dive(0);
@@ -368,6 +423,23 @@ for (const [index, d] of districts.entries()) {
   const group = new Group(),
     material = new MeshBasicMaterial();
   s.blocks = city({ material, shadow() {} }, d, index, group, s.homes, s.jobs).blocks;
+  const check = new Dive(index);
+  for (const home of check.homes) {
+    assert(home.resident);
+    home.air = 0;
+    flood(check, home);
+  }
+  for (let t = 0; t < LIFETIME; t += 0.2) {
+    drift(check, 0.2);
+    for (const b of check.bubbles) {
+      if (b.age < 1.6) continue;
+      assert(
+        !s.blocks.some((block) => overlap(b.p, block, 0.67)),
+        b.home.name + ' pickup obstructed',
+      );
+      assert(b.p.distanceTo(b.home.p) > 3.55);
+    }
+  }
   for (const a of [...s.homes, ...s.jobs, ...(s.cache ? [s.cache] : [])])
     assert(!s.blocks.find((b) => overlap(a.p, b)), d.name + ' ' + a.name + ' blocked');
   release(group, material);

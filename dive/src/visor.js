@@ -1,6 +1,7 @@
 import { Vector3 } from 'three';
 import { AIR, RESERVE, TANK, notes, clamp, rng } from './districts.js';
 import { glyph, touchUI } from './touch.js';
+import { BREATH } from './breath.js';
 const use = touchUI ? glyph('KeyE') : '<kbd>E</kbd>';
 const give = touchUI ? glyph('KeyX') : '<kbd>X</kbd>';
 // Generate the two impact patterns only once. Thin reflected edges sit one
@@ -204,6 +205,18 @@ export class Instruments {
     // Keep wildlife behind a dissolving hunter from appearing as the hit.
     const animal = t - beam.last < 0.48 ? null : s.specimen?.name;
     const state = hit ? 'hit' : s.focus ? 'hostile' : animal ? 'survey' : '';
+    let breath = '';
+    if (!s.focus && !animal && !s.near) {
+      for (const b of s.bubbles) {
+        if (b.age < 1.6 || b.p.distanceToSquared(s.p) > 16 ** 2) continue;
+        point.copy(b.p).project(camera);
+        const close = b.p.distanceToSquared(s.p) < 1.6 ** 2;
+        if (!close && (point.z > 1 || Math.abs(point.x) > 0.15 || Math.abs(point.y) > 0.21))
+          continue;
+        breath = s.air > TANK - BREATH ? 'Needs 10 s of tank space' : 'Swim through · +10 s';
+        break;
+      }
+    }
     if (this.lock !== state) {
       $('reticle').dataset.state = state;
       this.lock = state;
@@ -216,7 +229,7 @@ export class Instruments {
           ? s.focus.name + ' · ' + s.focus.hp + ' ' + (s.focus.hp === 1 ? 'hit' : 'hits')
           : animal
             ? animal + (s.survey.has(animal) ? ' ✓' : '<i></i>')
-            : '',
+            : breath,
     );
     if (animal && $('focus').lastElementChild)
       $('focus').lastElementChild.style.width = Math.min(100, (s.study / 0.82) * 100) + '%';
@@ -243,24 +256,30 @@ export class Instruments {
     );
     text('message', t < this.until ? this.toast : '');
     const near = s.near;
+    if (this.atHome !== !!near?.home) {
+      this.atHome = !!near?.home;
+      $('hud').classList.toggle('at-home', this.atHome);
+    }
     let html = '';
     if (near?.home) {
       const air = Math.ceil(near.air),
         danger = near.air <= RESERVE + 0.001;
       html =
-        '<strong>Flat ' +
+        '<strong>' +
+        near.resident +
+        ' · Flat ' +
         near.name +
         ' · ' +
         air +
-        ' s remaining</strong><div class="meter"><i></i></div>';
+        ' s</strong><div class="meter"><i></i></div>';
       if (air)
         html += danger
           ? s.pastReserve
-            ? 'Release, then hold ' + use + ' to drain reserve'
-            : use + ' Drain reserve'
-          : 'Hold ' + use + ' Borrow air';
+            ? 'Release, then hold ' + use + ' to drain'
+            : 'Hold ' + use + ' Take reserve'
+          : 'Hold ' + use + ' Borrow';
       else html += 'Flooded';
-      html += ' &nbsp; ' + give + ' Return air';
+      if (air < AIR && !s.pastReserve) html += ' &nbsp; ' + give + ' Give back';
     } else if (near) {
       html = '<strong>' + near.name + '</strong>';
       if (near.type === 'valve')
@@ -325,7 +344,9 @@ export function chart(s) {
       i +
       '" tabindex="0" role="button" aria-label="Flat ' +
       h.name +
-      ' ' +
+      ', ' +
+      h.resident +
+      ', ' +
       Math.ceil(h.air) +
       ' seconds"><circle cx="' +
       x +

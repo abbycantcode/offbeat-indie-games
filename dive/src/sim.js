@@ -1,4 +1,5 @@
 import { makePulse, fire, updatePulse } from './resonance.js';
+import { drift, flood } from './breath.js';
 import { Vector3 as V } from 'three';
 import { TANK, AIR, RESERVE, districts, radius, rng, clamp, notes, sand } from './districts.js';
 
@@ -80,7 +81,17 @@ export class Dive {
     this.code = [];
     this.entered = 0;
     this.pin = null;
-    this.homes = d.homes.map(([x, y, z, name]) => ({ p: new V(x, y, z), name, air: AIR, home: true }));
+    this.homes = d.homes.map(([x, y, z, name, resident]) => ({
+      p: new V(x, y, z),
+      name,
+      resident,
+      air: AIR,
+      home: true,
+      drained: false,
+    }));
+    this.drained = [];
+    this.bubbles = [];
+    this.collected = 0;
     this.jobs = d.jobs.map(([type, name, x, y, z, verb, clue]) => ({
       type,
       name,
@@ -392,6 +403,7 @@ export class Dive {
     this.distance = (this.distance || 0) + travel;
     this.cruise += (Math.min(1, travel / (dt * 10.8)) - this.cruise) * (1 - Math.exp(-dt * 6));
     this.air -= dt * (fast ? 3.15 : moving ? (quiet ? 1.02 : 1.49) : 0.81);
+    drift(this, dt);
     updatePulse(this, dt, keys);
     this.threats(dt);
     if (this.end) return;
@@ -421,7 +433,7 @@ export class Dive {
           delta = Math.min(old - RESERVE, dt * 10, TANK - this.air);
           if (old - delta <= RESERVE + 0.001) {
             this.pastReserve = true;
-            this.notify('knock', 'Reserve reached. Release and hold again to flood the home.');
+            this.notify('knock', near.resident + ' knocks twice. The last 16 s belong to them.');
           }
         } else if (!this.pastReserve) delta = Math.min(old, dt * 10, TANK - this.air);
       }
@@ -432,12 +444,11 @@ export class Dive {
         if (near.air < 0.00001) near.air = 0;
         this.air = clamp(this.air + delta, 0, TANK);
         this.transfer = true;
-        if (!near.air) {
-          this.signal(58);
-          this.notify('flood', 'The light in ' + near.name + ' goes out. The pipe screams.');
-        }
+        if (!near.air) flood(this, near);
+        else if (old >= RESERVE && near.air < RESERVE)
+          this.notify('plea', 'The knocking gets faster.');
         if (old < RESERVE && near.air >= RESERVE)
-          this.notify('knock', 'Two knocks from ' + near.name + '. They can breathe again.');
+          this.notify('knock', near.resident + ' knocks twice. The reserve is full again.');
       }
     }
     if (near?.cache && keys.KeyE) {

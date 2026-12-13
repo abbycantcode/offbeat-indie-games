@@ -2,11 +2,11 @@
 
 [Play in your browser](https://borrowair.xf1l-labs.si/) · [Field guide](dive/README.md) · [Art and sound credits](dive/ART.md)
 
-Your breathing line fails above Bell Street. You have 60 seconds of air. The only place to get more is inside the houses, and people still live there.
+Your breathing line fails above Bell Street. You have 60 seconds of air. Behind each lit window, someone is holding on to a pipe and breathing from the pocket of air under the ceiling.
 
 ![A hawksbill turtle swims underneath the bell on Bell Street](borrowed-air/bell-street.jpg)
 
-Repair the air lines in four districts. Each of the 29 households has a reserve. You can take it, give it back or leave it alone. The ending depends on how many homes still have enough air.
+Repair the air lines in four districts. Each of the 29 households has a reserve. Empty one and the pipe spits out two bubbles worth ten seconds each. You can give the air back. The dive log keeps the name.
 
 ## First dive
 

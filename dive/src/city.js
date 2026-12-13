@@ -1,9 +1,10 @@
+import { chamber, facade, escapingAir } from './chamber.js';
 import { archaeology } from './patina.js';
 import { cabinet } from './instruments.js';
 import * as T from 'three';
 import { Vector3 as V } from 'three';
 import { Batch, tau, halo } from './mesh.js';
-import { rng, sand, radius, RESERVE } from './districts.js';
+import { rng, sand, radius, AIR } from './districts.js';
 
 const rust = 0x92583b,
   coal = 0x34322c,
@@ -83,11 +84,14 @@ export function city(world, d, index, root, homes, jobs) {
     const floors = tower ? 4 : 3;
     const shade = tower ? 0xc7c6b5 : 0xb1afa2;
     block(x, z, w + 0.28, L + 0.25, h + (tower ? 0.25 : 1.45));
-    B.box(x, h / 2 - 0.27, z, w, h + 0.54, L, shade, tower ? 17 : 16);
+    if (home) facade(B, home, front, w, h, L, shade);
+    else B.box(x, h / 2 - 0.27, z, w, h + 0.54, L, shade, tower ? 17 : 16);
     const cols = tower ? 4 : 3;
     for (let f = 0; f < floors; f++) {
       const y = h - ((f + 0.5) * (h + 0.54)) / floors;
-      B.box(x, y - (h / floors) * 0.468, z, w + 0.21, 0.105, L + 0.22, stone, 3);
+      const trim = y - (h / floors) * 0.468;
+      if (!home || Math.abs(trim - home.p.y - 0.9) > 1.27)
+        B.box(x, trim, z, w + 0.21, 0.105, L + 0.22, stone, 3);
       for (let j = 0; j < cols; j++) {
         const xx = x + ((j + 0.5) / cols - 0.5) * w;
         if (f === floors - 1 && j === 1 && !tower) {
@@ -100,6 +104,10 @@ export function city(world, d, index, root, homes, jobs) {
           continue;
         }
         const broken = decor() < 0.27;
+        if (home && j > 0 && Math.abs(y - home.p.y - 0.9) < 1.3 + h * 0.13) {
+          if (broken) decor();
+          continue;
+        }
         if (!tower) {
           B.box(xx, y - h * 0.105, front + 0.125, 1.94, 0.116, 0.32, cream, 3);
           B.box(xx, y + h * 0.122, front + 0.12, 1.96, 0.13, 0.28, 0x989078, 3);
@@ -149,18 +157,8 @@ export function city(world, d, index, root, homes, jobs) {
     }
     B.tube(x - w / 2 - 0.12, h * 0.5, front - 0.2, 0.19, h + 0.34, rust, 2);
     if (!home) return;
-    const p = home.p,
-      sy = p.y + 0.8,
-      screenX = x + 1.67;
-    // A moving waterline eats into a real lit window above the hose.
-    const glass = new Batch();
-    B.box(screenX, sy, front + 0.38, 3.1, 2.45, 0.21, coal, 1);
-    glass.box(0, 1, 0, 2.73, 2, 0.062, [1.72, 0.91, 0.28], 20);
-    const pane = glass.mesh(mat, root);
-    pane.position.set(screenX, sy - 1, front + 0.52);
-    for (const s of [-1, 0, 1]) B.box(screenX + s * 0.91, sy, front + 0.81, 0.062, 2.19, 0.09, coal, 1);
-    B.box(screenX, sy, front + 0.81, 2.88, 0.087, 0.094, coal, 1);
-    const light = shine(screenX, sy, front + 0.97, 6, 0xffb041, 0.58);
+    const p = home.p;
+    const room = chamber(world, root, home, front, shine, homes.indexOf(home) + index);
     B.tube(p.x, p.y - 0.75, p.z, 0.34, 1.5, rust, 2);
     B.tube(p.x, p.y - 1.35, p.z, 0.56, 0.32, bronze, 5);
     B.tube(p.x, p.y, p.z, 0.64, 0.54, 0x191e1e, 2, half);
@@ -202,7 +200,7 @@ export function city(world, d, index, root, homes, jobs) {
     const wheel = spokes.mesh(mat, root);
     wheel.position.set(p.x, p.y, p.z + 0.42);
     cable(new V(p.x, p.y - 1.25, p.z), new V(x - 3, 1.4, front + 0.2), 1.6, 0.11, 0xbc5324);
-    air.push({ home, pane, light, sy, wheel });
+    air.push({ home, room, wheel });
     world.shadow(x, p.z, 3, 2);
   }
   function signal(s) {
@@ -504,6 +502,7 @@ export function city(world, d, index, root, homes, jobs) {
       }
       finish();
     }
+  const bubbles = escapingAir(world, root);
   const animate = archaeology(world, d, index, root, homes, shine, block);
   for (const [x, z, height, diameter] of [
     [-6.82, 76.1, d.spawn[1] - 2.78, 3.44],
@@ -519,13 +518,11 @@ export function city(world, d, index, root, homes, jobs) {
     update(state, t) {
       const player = state.p;
       animate(state, t);
-      for (const { home, pane, light, sy, wheel } of air) {
-        const ratio = home.air / 44;
-        pane.scale.y = Math.max(0.001, ratio);
-        pane.position.y = sy + 1 - 2 * ratio;
+      bubbles(state);
+      for (const { home, room, wheel } of air) {
+        const ratio = home.air / AIR;
         wheel.rotation.z = ratio * 8;
-        pane.visible = light.visible = home.air > 0;
-        light.userData.alpha = ratio * (home.air < RESERVE ? 0.55 + 0.25 * Math.sin(t * 7) : 0.47);
+        room(ratio, t, player.distanceTo(home.p));
       }
       for (const { s, light, meter } of ports) {
         light.userData.alpha = s.done ? 0.08 : s === state.job ? 0.7 : 0.35;

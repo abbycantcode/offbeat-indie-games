@@ -10,6 +10,7 @@ import { city } from './city.js';
 import { seaLife } from './life.js';
 import { release } from './mesh.js';
 import { Dive } from './sim.js';
+import { BREATH, reckoning } from './breath.js';
 import { Hydrophone } from './sound.js';
 import { $, number, chart, Instruments } from './visor.js';
 const canvas = $('ocean'),
@@ -29,7 +30,7 @@ const button = (id, caption, cls = '') =>
   '<button class="' + cls + '" data-action="' + id + '">' + caption + '</button>';
 const back = (where = 'home', title = 'Back') => button(where, icon('back') + title, 'back');
 const primary = (id, caption) => button(id, caption + icon('arrow'), 'primary');
-const cta = (a, b = '') => '<div class="cta">' + a + b + '</div>';
+const cta = (a, ...others) => '<div class="cta">' + a + others.join('') + '</div>';
 const tag = (s) => '<div class="tag">' + s + '</div>';
 const layout = (title, body) => '<h2>' + title + '</h2>' + body;
 const settingsKey = 'borrowed-air.prefs',
@@ -265,7 +266,8 @@ function manual() {
       (touchUI
         ? 'hold the hand icon to borrow air. Hold the curved arrow to give it back.'
         : 'hold E to borrow air. Hold X to give it back.') +
-      ' Flow stops at 16 s. Release and hold again to take the family’s reserve. If you return enough air before leaving, their light stays on. Empty the tank and the pipe calls the hunters.</p>' +
+      ' Flow stops at 16 s. Release and hold again to draw from the reserve. Restore it before ringing the bell to save the household.</p>' +
+      '<p>The first time a flat runs dry, the pipe calls the hunters and vents two gold-rimmed bubbles. Swim through each within 45 seconds for 10 s of air. Leave space in your tank. Giving air back won’t erase a name from your dive record.</p>' +
       '<div class="brief"><span>Open the chart to pin a home. Sonar reveals hunters for five seconds and draws them to your position. A bubble decoy costs 8 s of air and distracts hunters for 6 s. Break sight behind a building and swim quietly.</span><span>A bite costs 13 s and one seal. A sting costs 7 s and one seal. The third hit ends the dive.</span>' +
       (touchUI
         ? '<span>Burst and silent swimming stay on until you tap again, switch modes or pause. The hand appears within reach of a coupling. At the choir bell, tap the notes in order.</span>'
@@ -403,7 +405,8 @@ function map() {
           (pin?.cache
             ? 'Recorder marked. Recover the tape to repair one seal. The signal attracts hunters.'
             : pin
-              ? 'Pinned flat ' +
+              ? pin.resident +
+                ' · Flat ' +
                 pin.name +
                 ' · ' +
                 Math.ceil(pin.air) +
@@ -426,29 +429,34 @@ function map() {
       '<div class="legend">▲ You　✚ Tape <b>◆ Station</b><em>● Home</em><span class="jelly">● Jelly</span></div></div></div>',
   );
 }
+function diveRecord(s) {
+  const { title, line, names } = reckoning(s);
+  const count = s.drained.length;
+  const marks = s.homes.map((_, i) => (i < count ? '<i class="empty"></i>' : '<i></i>')).join('');
+  const stats = [
+    ['Residents drained', count],
+    ['Homes safe', s.safe + ' / ' + s.homes.length],
+    ['Bubbles caught', s.collected],
+    ['Creatures killed', s.defeated],
+    ['Species observed', s.survey.size],
+  ];
+  return `<section class="report ${count ? 'dark' : ''}">
+    <div class="verdict"><small>Dive title</small><span aria-hidden="true">${marks}</span></div>
+    <h3>${title}</h3>
+    <p>${line}</p>
+    ${names ? '<div class="names">' + names + '</div>' : ''}
+    <dl>${stats.map(([label, n]) => '<div><dt>' + label + '</dt><dd>' + n + '</dd></div>').join('')}</dl>
+    <div class="logline">
+      ${Math.floor(s.time / 60)}m ${Math.floor(s.time % 60)}s · ${Math.round(s.distance || 0)} m travelled ·
+      ${Math.ceil(s.taken)} s borrowed · +${BREATH * s.collected} s from bubbles
+    </div>
+    ${s.cache?.done ? '<em>Tape recovered · ' + s.d.log[3] + '</em>' : ''}
+  </section>`;
+}
 function endScreen(reason) {
   const complete = reason === 'complete',
     lastSector = which === districts.length - 1;
-  const stats =
-    '<div class="brief"><b>' +
-    s.safe +
-    ' / ' +
-    s.homes.length +
-    ' households at or above reserve</b><span>' +
-    Math.ceil(s.taken) +
-    ' s borrowed · ' +
-    Math.round(s.distance || 0) +
-    ' m travelled · ' +
-    Math.floor(s.time / 60) +
-    'm ' +
-    Math.floor(s.time % 60) +
-    's</span><span>' +
-    s.defeated +
-    ' threats dissolved · ' +
-    s.survey.size +
-    ' species observed</span>' +
-    (s.cache?.done ? '<em>Tape recovered · ' + s.d.log[3] + '</em>' : '') +
-    '</div>';
+  const stats = diveRecord(s);
   if (complete) {
     progress.unlocked = Math.min(districts.length - 1, Math.max(progress.unlocked, which + 1));
     const record = progress.records[which];
@@ -464,7 +472,7 @@ function endScreen(reason) {
           lastSector ? 'The city breathes' : 'Bell answered',
           '<p>' +
             (lastSector
-              ? all === count
+              ? all === count && !s.drained.length && s.safe === s.homes.length
                 ? 'Every window shines. For the first time in years, the people under the water open their mouths to sing. Beneath the pump, another city sings back.'
                 : 'Across your best crossings, ' +
                   all +
@@ -506,6 +514,8 @@ function endScreen(reason) {
 function onEvent(k, msg, n) {
   sound.cue(k, n);
   if (k === 'whale') return;
+  if (k === 'release' || k === 'inhale') hud.breathUntil = s.time + 2.5;
+  if (k === 'danger' && s.time < hud.breathUntil) return;
   if (k === 'death' || k === 'clear') {
     endScreen(msg);
     return;

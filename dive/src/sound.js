@@ -113,7 +113,27 @@ export class Hydrophone {
         this.tone(156, 72, 5.3, 0.105, 1.34, 0, -0.5);
         this.tone(319, 151, 5.9, 0.044, 1, 0.4, -0.48);
         break;
+      case 'plea':
+        // Three increasingly close blows on the other side of the glass.
+        for (const t of [0, 0.41, 0.66]) {
+          this.tone(322, 86, 0.21, 0.25, 0.004, t, 0.3);
+          this.tone(1280, 408, 0.22, 0.34, 0.005, t, 0.3, true);
+          this.tone(908, 869, 0.39, 0.043, 0.006, t, 0.3);
+        }
+        break;
+      case 'inhale':
+        this.tone(214, 746, 0.19, 0.18, 0.009, 0, n * 0.32);
+        this.tone(580, 1830, 0.75, 0.51, 0.18, 0.06, 0, true);
+        this.tone(118, 97, 0.96, 0.12, 0.13, 0.17);
+        break;
+      case 'release':
       case 'flood':
+        if (k === 'release') {
+          this.tone(135, 407, 0.28, 0.23, 0.015, 0.04, -0.58);
+          this.tone(174, 523, 0.26, 0.22, 0.015, 0.36, 0.58);
+        }
+        this.tone(1130, 182, 1.47, 0.58, 0.09, 0.34, 0.28, true);
+        this.tone(159, 67, 1.22, 0.16, 0.078, 0.38, 0.28);
         this.tone(170, 31, 2, 0.5, 0.02);
         this.tone(2350, 161, 2.3, 0.6, 0.17, 0, 0.32, true);
         this.tone(581, 253, 3.4, 0.12, 0.43, 0.21, 0.21);
