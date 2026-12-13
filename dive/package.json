@@ -1,0 +1,17 @@
+{
+  "name": "borrowed-air",
+  "private": true,
+  "version": "1.0.0",
+  "description": "A first-person survival game set in a drowned city.",
+  "type": "module",
+  "scripts": {
+    "test": "node test.mjs",
+    "build": "sh build.sh"
+  },
+  "dependencies": {
+    "three": "0.187.0"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2"
+  }
+}

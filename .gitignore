@@ -1,0 +1,22 @@
+# Track only the game sources and public site files.
+/*
+!/.gitignore
+!/README.md
+!/borrowed-air/
+!/dive/
+/dive/*
+!/dive/README.md
+!/dive/ART.md
+!/dive/package.json
+!/dive/package-lock.json
+!/dive/build.sh
+!/dive/test.mjs
+!/dive/src/
+!/dive/materials/
+/borrowed-air/game.js
+node_modules/
+.wrangler/
+*.log
+.env*
+.dev.vars*
+*.map
