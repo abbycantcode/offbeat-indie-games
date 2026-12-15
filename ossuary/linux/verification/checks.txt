@@ -1,0 +1,664 @@
+combat  37 passes
+depth  38 passes
+hollow  58 passes
+journal  61 passes
+slough  69 passes
+survival  19 passes
+wings  89 passes
+native  140 passes
+../../The-Ossuary-Line.x86_64: ELF 64-bit LSB pie executable, x86-64, version 1 (GNU/Linux), dynamically linked, interpreter /lib64/ld-linux-x86-64.so.2, BuildID[sha1]=df726df5b2c9995d65fc9e9f6f0be3ef0cabd6e8, for GNU/Linux 3.2.0, stripped
+PASS Standalone Godot project imported and launched with empty caches
+
+combat
+PASS Fresh run inventory
+PASS Station 0 population and toughness
+PASS Station 1 population and toughness
+PASS Station 2 population and toughness
+PASS Station 3 population and toughness
+PASS Station 4 population and toughness
+PASS Station 5 population and toughness
+PASS Ten distinct draws, seven standard and three full
+PASS Knife wind-up
+PASS Swing cannot be swapped out mid-animation
+PASS First swing staggers
+PASS Knife kill stays local
+PASS Recoil and noise
+PASS Loud kill schedules another arrival
+PASS Reload delay
+PASS Reload conserves inventory
+PASS Reinforcements emerge
+PASS Finite first station reinforcements
+PASS Freight blocks aim
+PASS Jump gains height
+PASS Jump lands
+PASS Freight supports the player after a jump
+PASS Stepping off freight lands on the platform
+PASS Duck lowers camera
+PASS Station salvage refills reserve
+PASS Supply still sealed before two seconds
+PASS Only one dose taken at two seconds
+PASS Leaving cancels without duplication
+PASS Full pouch leaves stock in case
+PASS No healing before two seconds
+PASS Standard restores 50 HP
+PASS Full restores to cap
+PASS No waste at full health
+PASS Full dose selected when critically injured
+PASS Cancelling returns the unused dose
+PASS Player death independent of hull
+PASS Retry keeps collected doses
+
+depth
+PASS Seven terminals around the loop
+PASS Warden count at Cistern
+PASS Larger platform 1
+PASS Warden count at The Mill
+PASS Larger platform 2
+PASS Warden count at Ossuary
+PASS Warden is larger and tougher
+PASS Larger platform 3
+PASS Warden count at Lazaret
+PASS Warden is larger and tougher
+PASS Larger platform 4
+PASS Override required
+PASS Override reroutes marker
+PASS Warden count at Glasshouse
+PASS Warden is larger and tougher
+PASS Larger platform 5
+PASS Warden count at Furnace
+PASS Warden is larger and tougher
+PASS Larger platform 6
+PASS Override required
+PASS Override reroutes marker
+PASS Q swaps
+PASS P distracts
+PASS Body hit
+PASS Crown hit consumes one and deals bonus damage
+PASS Two rounds selected without losing reserve
+PASS First pulse issues independently
+PASS Second pulse finishes the pair
+PASS Reload required after two
+PASS Pair reload takes time
+PASS Pair reload completes
+PASS Returning to single never refills for free
+PASS Burst damage falls with distance
+PASS Cool vent
+PASS Vent pulses
+PASS Articulated pursuit
+PASS Movement eases up to speed
+PASS Stops settle
+
+hollow
+PASS New indoor population at 1
+PASS All ambush positions on floor
+PASS Fungal colonies and filaments
+PASS Only one nest per wing
+PASS Interior and platform actors separate
+PASS Pursuit resumes on second entry
+PASS New indoor population at 2
+PASS All ambush positions on floor
+PASS Fungal colonies and filaments
+PASS Only one nest per wing
+PASS Interior and platform actors separate
+PASS Pursuit resumes on second entry
+PASS New indoor population at 3
+PASS All ambush positions on floor
+PASS Fungal colonies and filaments
+PASS Only one nest per wing
+PASS Interior and platform actors separate
+PASS Pursuit resumes on second entry
+PASS New indoor population at 4
+PASS All ambush positions on floor
+PASS Fungal colonies and filaments
+PASS Only one nest per wing
+PASS Interior and platform actors separate
+PASS Pursuit resumes on second entry
+PASS New indoor population at 5
+PASS All ambush positions on floor
+PASS Fungal colonies and filaments
+PASS Only one nest per wing
+PASS Interior and platform actors separate
+PASS Pursuit resumes on second entry
+PASS New indoor population at 6
+PASS All ambush positions on floor
+PASS Fungal colonies and filaments
+PASS Only one nest per wing
+PASS Interior and platform actors separate
+PASS Pursuit resumes on second entry
+PASS Automatic light on first entry
+PASS Switched off conserves battery
+PASS Battery exhausted
+PASS Cannot restart on flat cell
+PASS Filter restores 24 seconds
+PASS Filter cannot be harvested twice
+PASS Panel pauses battery and hunters
+PASS Panel exit grace
+PASS Cab restores 14 seconds
+PASS Checkpoint restores lamp stock
+PASS Solid wall occludes the Fold
+PASS Cannot dazzle through a wall
+PASS Hunter finds a route around the corner
+PASS Close attack costs health
+PASS Thrown lure diverts pursuit
+PASS Fold waits quietly in cover
+PASS Exposure startles before pursuit
+PASS Steady beam cannot stun lock
+PASS Careful pickup masks nearby noise
+PASS Rummaging calls a hunter
+PASS Loot accelerates wall growth
+PASS Dark recess has less ambient light
+
+journal
+PASS Reject version mismatch
+PASS In-transit snapshot
+PASS No retry bonus
+PASS Train stopped at same point
+PASS Wing 1 loads
+PASS Position, lamps and syringe order
+PASS Inventory and equipped slot
+PASS Choir progress
+PASS Search and spent cases
+PASS Threats and sleepers
+PASS Puzzle
+PASS Loaded retry undoes loot and preserves roll
+PASS Wing 2 loads
+PASS Position, lamps and syringe order
+PASS Inventory and equipped slot
+PASS Choir progress
+PASS Search and spent cases
+PASS Threats and sleepers
+PASS Puzzle
+PASS Loaded retry undoes loot and preserves roll
+PASS Wing 3 loads
+PASS Position, lamps and syringe order
+PASS Inventory and equipped slot
+PASS Choir progress
+PASS Search and spent cases
+PASS Threats and sleepers
+PASS Puzzle
+PASS Prior registry save resets only wheels
+PASS Prior completed terminal remains cleared
+PASS Loaded retry undoes loot and preserves roll
+PASS Wing 4 loads
+PASS Position, lamps and syringe order
+PASS Inventory and equipped slot
+PASS Choir progress
+PASS Search and spent cases
+PASS Threats and sleepers
+PASS Puzzle
+PASS Loaded retry undoes loot and preserves roll
+PASS Wing 5 loads
+PASS Position, lamps and syringe order
+PASS Inventory and equipped slot
+PASS Choir progress
+PASS Search and spent cases
+PASS Threats and sleepers
+PASS Puzzle
+PASS Loaded retry undoes loot and preserves roll
+PASS Wing 6 loads
+PASS Position, lamps and syringe order
+PASS Inventory and equipped slot
+PASS Choir progress
+PASS Search and spent cases
+PASS Threats and sleepers
+PASS Puzzle
+PASS Loaded retry undoes loot and preserves roll
+PASS Reload in progress
+PASS Partial reserve consumed once
+PASS Death resumes the retry point
+PASS Intake Hall carries health on both sides
+PASS Intake Hall retry
+PASS Boss kill persists
+PASS Final leg
+
+slough
+PASS Station 1 host budget
+PASS Anchors within wall bays
+PASS Fold health scales
+PASS One Fold for each living host
+PASS Active Fold count
+PASS Nest independent of wall
+PASS Checkpoint restores same infected walls
+PASS Station 2 host budget
+PASS Anchors within wall bays
+PASS Fold health scales
+PASS One Fold for each living host
+PASS Active Fold count
+PASS Nest independent of wall
+PASS Checkpoint restores same infected walls
+PASS Station 3 host budget
+PASS Anchors within wall bays
+PASS Fold health scales
+PASS One Fold for each living host
+PASS Active Fold count
+PASS Nest independent of wall
+PASS Checkpoint restores same infected walls
+PASS Station 4 host budget
+PASS Anchors within wall bays
+PASS Fold health scales
+PASS One Fold for each living host
+PASS Active Fold count
+PASS Nest independent of wall
+PASS Checkpoint restores same infected walls
+PASS Station 5 host budget
+PASS Anchors within wall bays
+PASS Fold health scales
+PASS One Fold for each living host
+PASS Active Fold count
+PASS Nest independent of wall
+PASS Checkpoint restores same infected walls
+PASS Station 6 host budget
+PASS Anchors within wall bays
+PASS Fold health scales
+PASS One Fold for each living host
+PASS Active Fold count
+PASS Nest independent of wall
+PASS Checkpoint restores same infected walls
+PASS New journeys reshuffle live positions
+PASS Beam does not cross concrete
+PASS Fleeting beam is safe
+PASS Warning before release
+PASS Flashlight releases distant host
+PASS 5 seconds at 2 HP in vacated roots
+PASS 5 seconds at 3 HP
+PASS Filter reduces tick by one
+PASS Supply box stacks
+PASS Clear contact resets exposure
+PASS Minimum loss 1 HP
+PASS Lethal roots and death message
+PASS Choir locked at 1
+PASS Choir locked at 2
+PASS Q cycle and first grant
+PASS Held fire consumes exactly one magazine
+PASS Reload holds slot
+PASS Separate ammo
+PASS Box resupply
+PASS Primary and linked damage
+PASS Retry conserves granted ammo
+PASS Concrete stops linked damage across a corner
+PASS Partial reload drains only remaining reserve
+PASS No phantom reload with empty reserve
+PASS Burst cannot leak into Choir ammo
+PASS Kiln Host checkpoint restores Choir
+PASS New journey relocks Choir
+
+survival
+PASS closed monorail
+PASS idle rail overgrown
+PASS exposure kills
+PASS checkpoint restores run
+PASS auxiliary power calls Cantor
+PASS prolonged noise damages hull
+PASS battery reduces noise
+PASS station stop
+PASS no distant loot
+PASS sneak passes quietly
+PASS footstep attracts Listener
+PASS lure overrides last noise
+PASS case contains fuse and supplies
+PASS relay powered
+PASS pumps balanced
+PASS boarding saves leg
+PASS patch consumes scrap
+PASS Cantor kills
+PASS retry starts at restored station
+
+wings
+PASS Pumpworks / power opens shutter
+PASS Pumpworks / cab interlock
+PASS Pumpworks / all destinations reachable
+PASS Pumpworks / entry walls solid
+PASS Pumpworks / only one supply drop
+PASS Pumpworks / indoor track culling
+PASS Pumpworks / filter restores air and power
+PASS Pumpworks / crew record
+PASS Pumpworks / console suspends exposure
+PASS Pumpworks / disconnect leaves lock intact
+PASS Pumpworks / accepted solution
+PASS Pumpworks / departure
+PASS Gear loft / power opens shutter
+PASS Gear loft / cab interlock
+PASS Gear loft / all destinations reachable
+PASS Gear loft / entry walls solid
+PASS Gear loft / only one supply drop
+PASS Gear loft / indoor track culling
+PASS Gear loft / filter restores air and power
+PASS Gear loft / crew record
+PASS Gear loft / console suspends exposure
+PASS Gear loft / disconnect leaves lock intact
+PASS Gear loft / accepted solution
+PASS Gear loft / departure
+PASS Registry / power opens shutter
+PASS Registry / cab interlock
+PASS Registry / all destinations reachable
+PASS Registry / entry walls solid
+PASS Registry / only one supply drop
+PASS Registry / indoor track culling
+PASS Registry / filter restores air and power
+PASS Registry / crew record
+PASS Registry / console suspends exposure
+PASS Registry increments only the selected wheel
+PASS Registry wraps and stays locked
+PASS Registry reset
+PASS Registry / disconnect leaves lock intact
+PASS Registry / accepted solution
+PASS Registry / departure
+PASS Isolation / power opens shutter
+PASS Isolation / cab interlock
+PASS Isolation / all destinations reachable
+PASS Isolation / entry walls solid
+PASS Isolation / only one supply drop
+PASS Isolation / indoor track culling
+PASS Isolation / filter restores air and power
+PASS Isolation / crew record
+PASS No ward code bypass
+PASS Isolation / console suspends exposure
+PASS Isolation / wrong order clears input
+PASS Isolation / disconnect leaves lock intact
+PASS Isolation / accepted solution
+PASS Isolation / departure
+PASS Nursery / power opens shutter
+PASS Nursery / cab interlock
+PASS Nursery / all destinations reachable
+PASS Nursery / entry walls solid
+PASS Nursery / only one supply drop
+PASS Nursery / indoor track culling
+PASS Nursery / filter restores air and power
+PASS Nursery / crew record
+PASS Nursery / console suspends exposure
+PASS Nursery / disconnect leaves lock intact
+PASS Nursery / accepted solution
+PASS Nursery / departure
+PASS Kiln / power opens shutter
+PASS Kiln / cab interlock
+PASS Kiln / all destinations reachable
+PASS Kiln / entry walls solid
+PASS Kiln / only one supply drop
+PASS Kiln / indoor track culling
+PASS Kiln / filter restores air and power
+PASS Kiln / crew record
+PASS Kiln / console suspends exposure
+PASS Kiln / disconnect leaves lock intact
+PASS Kiln / accepted solution
+PASS Cannot escape after kiln alone
+PASS Checkpoint starts with supplies
+PASS Shell blocks damage
+PASS First phase cannot be skipped
+PASS Standing in spores takes damage
+PASS Intake Hall death
+PASS Retry at the intake hall
+PASS Sidestepping evades spores
+PASS Third phase begins with pulse
+PASS Jump evades ring
+PASS Boss defeat unseals gate
+PASS Arena can be left
+PASS All six tags change ending
+
+native
+PASS Native title with no journey
+PASS Bank includes all recordings
+PASS All 12 radio lines have audio
+PASS Mechanical cues available
+PASS Loaded all station sets
+PASS Seven relief cars and pooled rooftop flocks
+PASS Automatic rendering on new profiles
+PASS Sustained frame loss backs off 3D resolution
+PASS One stall does not change quality
+PASS Stable headroom restores image quality
+PASS Performance always available
+PASS Automatic quality persists
+PASS Pad menu navigation
+PASS Begin by keyboard
+PASS Accelerates and tunes radio
+PASS Switches motor
+PASS Controller manual
+PASS Guide to pause
+PASS Pad resumes
+PASS Pause freezes journey
+PASS Saved preferences and verified snapshot on disk
+PASS Save to title
+PASS Cinematic keeps thunder on its cue sheet
+PASS Transmission enters station
+PASS Skipping preserves save
+PASS Confirm overwrite
+PASS Resume by pointer at rest
+PASS Brakes at Cistern
+PASS Arrival starts with the cab secured
+PASS Camera moves without spending Tide
+PASS Pause interrupts arrival and restores camera
+PASS Disembark platform 0
+PASS Photo board blocks shots 0
+PASS Exhibit blocks movement and low trace 0
+PASS Mouse look
+PASS Lamp drains
+PASS Physical lure
+PASS Jump
+PASS Crouch
+PASS Fire and ejection
+PASS Hand brings charge into view
+PASS Second hand clears on completion
+PASS Reload
+PASS Burst
+PASS Blade selected
+PASS Drift rejected
+PASS Analog look
+PASS Analog walk
+PASS Pad cycle
+PASS Trigger focus
+PASS Trigger held
+PASS Trigger released
+PASS Unplug pauses safely
+PASS Fuse secured 0
+PASS Collect and heal
+PASS Relay restored 0
+PASS Terminal 0
+PASS Continue inside panel
+PASS Interlock cleared 0
+PASS Board 0
+PASS Station arrival 1
+PASS Disembark platform 1
+PASS Photo board blocks shots 1
+PASS Fuse secured 1
+PASS Relay restored 1
+PASS Terminal 1
+PASS Pad terminal inputs
+PASS Interlock cleared 1
+PASS Board 1
+PASS Station arrival 2
+PASS Disembark platform 2
+PASS Photo board blocks shots 2
+PASS Exhibit blocks movement and low trace 2
+PASS Choir unlocked and fires
+PASS Fuse secured 2
+PASS Relay restored 2
+PASS Terminal 2
+PASS Interlock cleared 2
+PASS Board 2
+PASS Station arrival 3
+PASS Disembark platform 3
+PASS Photo board blocks shots 3
+PASS Exhibit blocks movement and low trace 3
+PASS Fuse secured 3
+PASS Relay restored 3
+PASS Terminal 3
+PASS Interlock cleared 3
+PASS Board 3
+PASS Station arrival 4
+PASS Disembark platform 4
+PASS Photo board blocks shots 4
+PASS Exhibit blocks movement and low trace 4
+PASS Fuse secured 4
+PASS Relay restored 4
+PASS Terminal 4
+PASS Interlock cleared 4
+PASS Board 4
+PASS Station arrival 5
+PASS Disembark platform 5
+PASS Photo board blocks shots 5
+PASS Exhibit blocks movement and low trace 5
+PASS Fuse secured 5
+PASS Relay restored 5
+PASS Terminal 5
+PASS Interlock cleared 5
+PASS Intake Hall checkpoint
+PASS Death menu
+PASS Retry keeps ledger
+PASS Kiln Host falls
+PASS West Bank clears journey
+PASS Crew ending
+PASS Crew homecoming on radio
+PASS West Bank signal assembled
+PASS Signal starts on hold
+PASS Active relay 1
+PASS Active relay 2
+PASS Active relay 3
+PASS Active relay 4
+PASS Active relay 5
+PASS Active relay 6
+PASS Turning drum 0
+PASS Turning drum 1
+PASS Turning drum 2
+PASS Turning drum 3
+PASS Signal reads open
+PASS New journey resets signal
+PASS Arrivals can be disabled
+PASS Home without crew tags
+PASS Standard homecoming on radio
+PASS Broken save is detected
+PASS Protect damaged save until confirmed
+PASS New journey repairs damaged save
+PASS Rosette spawn and paired gills
+PASS Windup opens both gills
+PASS Hit impulse moves neck
+PASS Warden reuse resets pose
+PASS Brine has a separate silhouette
+PASS Choir arcs only between contacts
+PASS A miss immediately after a hit still casts
+PASS Retry clears pooled impacts
+
+physics
+PASS Miss ray lands on the deck with an upward normal
+PASS Jolt pose handoff, pause, connected joints, floor and ejection
+
+Packaged Linux archive, two processes, isolated X11 display
+The-Ossuary-Line.x86_64: OK
+install.sh: OK
+PLAY.md: OK
+CREDITS.md: OK
+line-icon.svg: OK
+licenses/anton.txt: OK
+licenses/barlow-condensed.txt: OK
+licenses/godot-license.txt: OK
+licenses/ibm-plex-mono.txt: OK
+WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver.
+     at: set_use_vsync (platform/linuxbsd/x11/gl_manager_x11.cpp:372)
+PASS fresh archive starts a new journey
+PASS key input moves the draisine
+WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver.
+     at: set_use_vsync (platform/linuxbsd/x11/gl_manager_x11.cpp:372)
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+OpenGL API 4.5 (Core Profile) Mesa 25.2.8-0ubuntu0.24.04.5 - Compatibility - Using Device: Mesa - llvmpipe (LLVM 20.1.2, 256 bits)
+
+PASS clean shutdown after saving at -181.79 m
+WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver.
+     at: set_use_vsync (platform/linuxbsd/x11/gl_manager_x11.cpp:372)
+PASS mouse Continue restores the previous journey in a new process
+PASS automatic braking at Cistern
+PASS disembark
+PASS WASD movement
+PASS first-person mouse attack
+WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver.
+     at: set_use_vsync (platform/linuxbsd/x11/gl_manager_x11.cpp:372)
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+OpenGL API 4.5 (Core Profile) Mesa 25.2.8-0ubuntu0.24.04.5 - Compatibility - Using Device: Mesa - llvmpipe (LLVM 20.1.2, 256 bits)
+
+PASS resumed travel and second clean shutdown
+
+720p frame samples
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+OpenGL API 4.6 (Core Profile) Mesa 25.2.8-0ubuntu0.24.04.5 - Compatibility - Using Device: AMD - AMD Radeon Graphics (radeonsi, renoir, ACO, DRM 3.64, 7.0.0-44-generic)
+
+Viaduct    86.8 fps  /  median 11.3 ms  /  p95 13.6 ms  /  135 calls  /  148503 prim
+Cistern 1    101.8 fps  /  median 9.5 ms  /  p95 12.3 ms  /  192 calls  /  228924 prim
+Cistern 2    80.2 fps  /  median 12.4 ms  /  p95 13.0 ms  /  190 calls  /  226176 prim
+Cistern 0    159.5 fps  /  median 6.3 ms  /  p95 7.0 ms  /  182 calls  /  219554 prim
+Furnace    102.1 fps  /  median 9.8 ms  /  p95 10.3 ms  /  263 calls  /  328704 prim
+Kiln    111.2 fps  /  median 8.9 ms  /  p95 10.0 ms  /  207 calls  /  450766 prim
+Combat 2    70.5 fps  /  median 14.0 ms  /  p95 16.1 ms  /  333 calls  /  391178 prim
+Furnace, rail patrol under fire: 40 shots, 4 active ragdolls, scale 1.0
+Combat 3    83.4 fps  /  median 11.7 ms  /  p95 14.2 ms  /  335 calls  /  390546 prim
+Furnace, rail patrol under fire: 40 shots, 4 active ragdolls, scale 1.0
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+OpenGL API 4.6 (Core Profile) Mesa 25.2.8-0ubuntu0.24.04.5 - Compatibility - Using Device: AMD - AMD Radeon Graphics (radeonsi, renoir, ACO, DRM 3.64, 7.0.0-44-generic)
+
+Panel size (1920, 1200)
+Combat 3    73.4 fps  /  median 13.6 ms  /  p95 15.4 ms  /  392 calls  /  420490 prim
+Furnace, rail patrol under fire: 73 shots, 4 active ragdolls, scale 0.75
+
+Cinematics
+PASS 0 Cistern 114 frames
+PASS 1 The Mill 114 frames
+PASS 2 Ossuary 114 frames
+PASS 3 Lazaret 114 frames
+PASS 4 Glasshouse 114 frames
+PASS 5 Furnace 114 frames
+PASS 6 West Bank 144 frames
+PASS exported trailer and released audio on exit 1
+PASS exported trailer and released audio on exit 2
+PASS exported trailer and released audio on exit 3
+1086 frames at 30 FPS (movie length: 00:00:36:06), recorded in 00:00:36 (100% of real-time speed).
+verification/Transmission.mp4
+stream|codec_name=h264|width=1280|height=720|duration=36.000000|nb_frames=1080
+stream|codec_name=aac|sample_rate=48000|channels=2|duration=36.000000|nb_frames=1689
+verification/Arrivals.mp4
+stream|codec_name=h264|width=1280|height=720|duration=27.800000|nb_frames=834
+stream|codec_name=aac|sample_rate=48000|channels=2|duration=27.800000|nb_frames=1305
+
+Blender, camera and scene interchange
+PASS 01  Station memories 6
+PASS 02  Listeners and Wardens 5
+PASS 03  Cab and freight 6
+PASS 04  Canopy 6
+PASS 05  Intake Hall 2
+PASS 06  West Bank 6
+PASS 07  Viaduct 2
+PASS 08  Relief line 6
+PASS 09  Filter beds 4
+PASS 10  Dynamo 2
+PASS 11  Tanker siding 2
+PASS 47 editable modules with vertex paint
+PASS Station01_Cistern  114 samples
+PASS Station02_TheMill  114 samples
+PASS Station03_Ossuary  114 samples
+PASS Station04_Lazaret  114 samples
+PASS Station05_Glasshouse  114 samples
+PASS Station06_Furnace  114 samples
+PASS Station07_WestBank  144 samples
+PASS Station01_Cistern • 578 placements • 56 distinct meshes • 13 lights
+PASS Station02_TheMill • 611 placements • 56 distinct meshes • 13 lights
+PASS Station03_Ossuary • 693 placements • 57 distinct meshes • 15 lights
+PASS Station04_Lazaret • 702 placements • 56 distinct meshes • 16 lights
+PASS Station05_Glasshouse • 744 placements • 53 distinct meshes • 15 lights
+PASS Station06_Furnace • 861 placements • 66 distinct meshes • 18 lights
+PASS Station07_WestBank • 444 placements • 34 distinct meshes • 6 lights
+PASS Station01_Cistern 578 painted mesh placements 16 rail sections
+PASS Station01_Cistern 114 camera poses, five rays per pose, minimum sampled depth 0.951 m
+PASS Station01_Cistern reopened with start, midpoint and end camera keys
+PASS Station02_TheMill 611 painted mesh placements 16 rail sections
+PASS Station02_TheMill 114 camera poses, five rays per pose, minimum sampled depth 0.851 m
+PASS Station02_TheMill reopened with start, midpoint and end camera keys
+PASS Station03_Ossuary 693 painted mesh placements 16 rail sections
+PASS Station03_Ossuary 114 camera poses, five rays per pose, minimum sampled depth 0.82 m
+PASS Station03_Ossuary reopened with start, midpoint and end camera keys
+PASS Station04_Lazaret 702 painted mesh placements 16 rail sections
+PASS Station04_Lazaret 114 camera poses, five rays per pose, minimum sampled depth 1.086 m
+PASS Station04_Lazaret reopened with start, midpoint and end camera keys
+PASS Station05_Glasshouse 744 painted mesh placements 16 rail sections
+PASS Station05_Glasshouse 114 camera poses, five rays per pose, minimum sampled depth 0.517 m
+PASS Station05_Glasshouse reopened with start, midpoint and end camera keys
+PASS Station06_Furnace 861 painted mesh placements 16 rail sections
+PASS Station06_Furnace 114 camera poses, five rays per pose, minimum sampled depth 0.722 m
+PASS Station06_Furnace reopened with start, midpoint and end camera keys
+PASS Station07_WestBank 444 painted mesh placements 16 rail sections
+PASS Station07_WestBank 144 camera poses, five rays per pose, minimum sampled depth 3.272 m
+PASS Station07_WestBank reopened with start, midpoint and end camera keys

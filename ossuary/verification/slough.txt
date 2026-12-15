@@ -1,0 +1,71 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+PASS Station 1 host budget
+PASS Anchors within wall bays
+PASS Fold health scales
+PASS One Fold for each living host
+PASS Active Fold count
+PASS Nest independent of wall
+PASS Checkpoint restores same infected walls
+PASS Station 2 host budget
+PASS Anchors within wall bays
+PASS Fold health scales
+PASS One Fold for each living host
+PASS Active Fold count
+PASS Nest independent of wall
+PASS Checkpoint restores same infected walls
+PASS Station 3 host budget
+PASS Anchors within wall bays
+PASS Fold health scales
+PASS One Fold for each living host
+PASS Active Fold count
+PASS Nest independent of wall
+PASS Checkpoint restores same infected walls
+PASS Station 4 host budget
+PASS Anchors within wall bays
+PASS Fold health scales
+PASS One Fold for each living host
+PASS Active Fold count
+PASS Nest independent of wall
+PASS Checkpoint restores same infected walls
+PASS Station 5 host budget
+PASS Anchors within wall bays
+PASS Fold health scales
+PASS One Fold for each living host
+PASS Active Fold count
+PASS Nest independent of wall
+PASS Checkpoint restores same infected walls
+PASS Station 6 host budget
+PASS Anchors within wall bays
+PASS Fold health scales
+PASS One Fold for each living host
+PASS Active Fold count
+PASS Nest independent of wall
+PASS Checkpoint restores same infected walls
+PASS New journeys reshuffle live positions
+PASS Beam does not cross concrete
+PASS Fleeting beam is safe
+PASS Warning before release
+PASS Flashlight releases distant host
+PASS 5 seconds at 2 HP in vacated roots
+PASS 5 seconds at 3 HP
+PASS Filter reduces tick by one
+PASS Supply box stacks
+PASS Clear contact resets exposure
+PASS Minimum loss 1 HP
+PASS Lethal roots and death message
+PASS Choir locked at 1
+PASS Choir locked at 2
+PASS Q cycle and first grant
+PASS Held fire consumes exactly one magazine
+PASS Reload holds slot
+PASS Separate ammo
+PASS Box resupply
+PASS Primary and linked damage
+PASS Retry conserves granted ammo
+PASS Concrete stops linked damage across a corner
+PASS Partial reload drains only remaining reserve
+PASS No phantom reload with empty reserve
+PASS Burst cannot leak into Choir ammo
+PASS Kiln Host checkpoint restores Choir
+PASS New journey relocks Choir

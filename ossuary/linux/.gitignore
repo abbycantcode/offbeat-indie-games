@@ -1,0 +1,7 @@
+/game/
+/logs/
+*.uid
+*.import
+__pycache__/
+
+*.blend[0-9]*

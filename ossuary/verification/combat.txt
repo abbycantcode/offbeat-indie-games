@@ -1,0 +1,39 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+PASS Fresh run inventory
+PASS Station 0 population and toughness
+PASS Station 1 population and toughness
+PASS Station 2 population and toughness
+PASS Station 3 population and toughness
+PASS Station 4 population and toughness
+PASS Station 5 population and toughness
+PASS Ten distinct draws, seven standard and three full
+PASS Knife wind-up
+PASS Swing cannot be swapped out mid-animation
+PASS First swing staggers
+PASS Knife kill stays local
+PASS Recoil and noise
+PASS Loud kill schedules another arrival
+PASS Reload delay
+PASS Reload conserves inventory
+PASS Reinforcements emerge
+PASS Finite first station reinforcements
+PASS Freight blocks aim
+PASS Jump gains height
+PASS Jump lands
+PASS Freight supports the player after a jump
+PASS Stepping off freight lands on the platform
+PASS Duck lowers camera
+PASS Station salvage refills reserve
+PASS Supply still sealed before two seconds
+PASS Only one dose taken at two seconds
+PASS Leaving cancels without duplication
+PASS Full pouch leaves stock in case
+PASS No healing before two seconds
+PASS Standard restores 50 HP
+PASS Full restores to cap
+PASS No waste at full health
+PASS Full dose selected when critically injured
+PASS Cancelling returns the unused dose
+PASS Player death independent of hull
+PASS Retry keeps collected doses

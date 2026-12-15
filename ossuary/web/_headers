@@ -1,0 +1,8 @@
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: no-referrer
+  Cache-Control: public, max-age=0, must-revalidate
+/*.bin
+  Content-Type: application/octet-stream
+/*.pck
+  Content-Type: application/octet-stream

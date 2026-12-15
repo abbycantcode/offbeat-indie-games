@@ -1,0 +1,40 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+PASS Seven terminals around the loop
+PASS Warden count at Cistern
+PASS Larger platform 1
+PASS Warden count at The Mill
+PASS Larger platform 2
+PASS Warden count at Ossuary
+PASS Warden is larger and tougher
+PASS Larger platform 3
+PASS Warden count at Lazaret
+PASS Warden is larger and tougher
+PASS Larger platform 4
+PASS Override required
+PASS Override reroutes marker
+PASS Warden count at Glasshouse
+PASS Warden is larger and tougher
+PASS Larger platform 5
+PASS Warden count at Furnace
+PASS Warden is larger and tougher
+PASS Larger platform 6
+PASS Override required
+PASS Override reroutes marker
+PASS Q swaps
+PASS P distracts
+PASS Body hit
+PASS Crown hit consumes one and deals bonus damage
+PASS Two rounds selected without losing reserve
+PASS First pulse issues independently
+PASS Second pulse finishes the pair
+PASS Reload required after two
+PASS Pair reload takes time
+PASS Pair reload completes
+PASS Returning to single never refills for free
+PASS Burst damage falls with distance
+PASS Cool vent
+PASS Vent pulses
+PASS Articulated pursuit
+PASS Movement eases up to speed
+PASS Stops settle

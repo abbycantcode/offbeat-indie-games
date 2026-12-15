@@ -1,7 +1,8 @@
-// Metres relative to the district floor. North is -Z. The route ends at the bell.
+// Metres relative to the district floor. North is -Z. The route ends at the district station.
 export const districts = [
   {
-    name: 'Bell Street',
+    name: 'Low Quay',
+    result: 'Hatch sealed',
     depth: 32,
     water: [0.072, 0.219, 0.247],
     mist: 0.033,
@@ -15,10 +16,11 @@ export const districts = [
       'I counted six lit windows before the line failed. This morning I counted seven. The new one is in the road.',
     ],
     story:
-      'The intake failed at 03:17. Two relays went dark. I can hear the families knocking through the air pipes. Get the line open before their ceilings disappear.',
+      'The intake failed at 03:17. Two relays went dark. I can hear the families knocking through the air pipes. Bridge both relays and get back to the rescue sub.',
     hazard: 'Rakers patrol the main road. They follow noise. Go quiet when the fish scatter.',
     spawn: [0, 8, 83],
-    bell: [6, 11, 60],
+    accent: [1, 0.52, 0.13],
+    station: [6, 11, 60],
     jobs: [
       [
         'relay',
@@ -38,7 +40,7 @@ export const districts = [
         'Bridge the relay',
         'The second line opens. Something huge is swimming up the cable.',
       ],
-      ['exit', 'Street bell', 6, 11, 60, 'Ring the bell'],
+      ['exit', 'Rescue sub', 6, 11, 60, 'Board the sub'],
     ],
     homes: [
       [-13, 6, 62, '6B', 'Mara'],
@@ -58,6 +60,7 @@ export const districts = [
   },
   {
     name: 'The Cable Gardens',
+    result: 'Nursery online',
     depth: 53,
     water: [0.031, 0.217, 0.206],
     mist: 0.043,
@@ -71,11 +74,12 @@ export const districts = [
       'The little ones kept telling me there was a ceiling under the floor. Today a hand cleared the silt from underneath.',
     ],
     story:
-      'The nursery survived on a backup line. Kelp has pulled the three feeder valves out of sync. Open them from the deep end up. An open valve wakes everything near the pipe.',
+      'The nursery survived on a backup line. Kelp has pulled the three feeder valves out of sync. Open them from the deep end up. Then feed the nursery through the manifold.',
     hazard:
       'Stay away from luminous jellyfish. Their filaments tear the suit. Cross the tidal current between pulses.',
     spawn: [1, 11, 85],
-    bell: [-8, 10, 61],
+    accent: [0.13, 1, 0.68],
+    station: [-8, 10, 61],
     current: 1.7,
     jobs: [
       [
@@ -105,7 +109,7 @@ export const districts = [
         'Match the pressure',
         'The nursery lights come on. A second row of lights moves against the current.',
       ],
-      ['exit', 'Garden bell', -8, 10, 61, 'Ring the bell'],
+      ['exit', 'Nursery manifold', -8, 10, 61, 'Open the supply'],
     ],
     homes: [
       [18, 8, 46, '1G', 'Kit'],
@@ -129,6 +133,7 @@ export const districts = [
   {
     name: 'Saint Orra',
     depth: 71,
+    result: 'Call received',
     water: [0.045, 0.139, 0.21],
     mist: 0.046,
     light: 0.62,
@@ -138,14 +143,15 @@ export const districts = [
       5,
       43,
       'A second choir',
-      'We rang the bells for the dead. A second set answered, one beat late. The night the pump reversed, they answered first.',
+      'We sang for the dead. A second choir answered, one beat late. The night the pump reversed, they answered first.',
     ],
     story:
-      'The parish recorded its last distress call on three hydrophones. Retrieve the notes and play them back at the bell. The keeper heard her own funeral through these pipes.',
+      'The parish recorded its last distress call on three hydrophones. Retrieve the notes and play them back on the pipe organ. The keeper heard her own funeral through these pipes.',
     hazard:
       'Lantern maws sense your suit. Swim silently to dim the suit. Two pulses will break through their shells. The hydrophones transmit a different code each dive.',
     spawn: [0, 9, 84],
-    bell: [4, 13, 59],
+    accent: [0.79, 0.42, 1],
+    station: [4, 13, 59],
     jobs: [
       [
         'tone',
@@ -156,7 +162,7 @@ export const districts = [
         'Listen to the choir',
         'A choir breathes in. Nobody breathes out.',
       ],
-      ['tone', 'Crypt recorder', -21, 3, -74, 'Listen to the choir', 'A bell rings beneath your feet.'],
+      ['tone', 'Crypt recorder', -21, 3, -74, 'Listen to the choir', 'A low note vibrates through the stone.'],
       [
         'tone',
         'Choir recorder',
@@ -164,9 +170,9 @@ export const districts = [
         15,
         -22,
         'Listen to the choir',
-        'The last singer knows your name. Repeat the notes at the bell.',
+        'The last singer knows your name. Repeat the notes at the organ.',
       ],
-      ['code', 'Choir bell', 4, 13, 59, 'Play the call'],
+      ['code', 'Pipe organ', 4, 13, 59, 'Play the call'],
     ],
     homes: [
       [-17, 5, 54, '1S', 'Iris'],
@@ -190,6 +196,7 @@ export const districts = [
   },
   {
     name: 'The Black Siphon',
+    result: 'The city breathes',
     depth: 96,
     water: [0.026, 0.095, 0.135],
     mist: 0.056,
@@ -204,11 +211,12 @@ export const districts = [
       'There are two cities on this pump. They get our air when we sleep. They thought we were the dead ones.',
     ],
     story:
-      'Beneath the city the pump is still turning, drawing air down into the dark. Shut both bypasses. Carry the seal to the turbine before it sets. Once it starts, get back to the bell.',
+      'Beneath the city the pump is still turning, drawing air down into the dark. Shut both bypasses. Carry the seal to the turbine before it sets. Ride the freight lift out.',
     hazard:
       'The seal hardens in 52 seconds. Plan the crossing before lifting it. Hunters wake as the bypasses close.',
     spawn: [0, 10, 85],
-    bell: [-6, 10, 61],
+    accent: [1, 0.23, 0.07],
+    station: [-6, 10, 61],
     jobs: [
       [
         'valve',
@@ -246,7 +254,7 @@ export const districts = [
         'Seat the seal',
         'The impeller turns. Breath pours into the city. Get out.',
       ],
-      ['exit', 'Intake bell', -6, 10, 61, 'Ring the bell'],
+      ['exit', 'Freight lift', -6, 10, 61, 'Start the lift'],
     ],
     homes: [
       [20, 7, 55, '1P', 'Nell'],

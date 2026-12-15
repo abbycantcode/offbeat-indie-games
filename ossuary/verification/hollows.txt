@@ -1,0 +1,60 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+PASS New indoor population at 1
+PASS All ambush positions on floor
+PASS Fungal colonies and filaments
+PASS Only one nest per wing
+PASS Interior and platform actors separate
+PASS Pursuit resumes on second entry
+PASS New indoor population at 2
+PASS All ambush positions on floor
+PASS Fungal colonies and filaments
+PASS Only one nest per wing
+PASS Interior and platform actors separate
+PASS Pursuit resumes on second entry
+PASS New indoor population at 3
+PASS All ambush positions on floor
+PASS Fungal colonies and filaments
+PASS Only one nest per wing
+PASS Interior and platform actors separate
+PASS Pursuit resumes on second entry
+PASS New indoor population at 4
+PASS All ambush positions on floor
+PASS Fungal colonies and filaments
+PASS Only one nest per wing
+PASS Interior and platform actors separate
+PASS Pursuit resumes on second entry
+PASS New indoor population at 5
+PASS All ambush positions on floor
+PASS Fungal colonies and filaments
+PASS Only one nest per wing
+PASS Interior and platform actors separate
+PASS Pursuit resumes on second entry
+PASS New indoor population at 6
+PASS All ambush positions on floor
+PASS Fungal colonies and filaments
+PASS Only one nest per wing
+PASS Interior and platform actors separate
+PASS Pursuit resumes on second entry
+PASS Automatic light on first entry
+PASS Switched off conserves battery
+PASS Battery exhausted
+PASS Cannot restart on flat cell
+PASS Filter restores 24 seconds
+PASS Filter cannot be harvested twice
+PASS Panel pauses battery and hunters
+PASS Panel exit grace
+PASS Cab restores 14 seconds
+PASS Checkpoint restores lamp stock
+PASS Solid wall occludes the Fold
+PASS Cannot dazzle through a wall
+PASS Hunter finds a route around the corner
+PASS Close attack costs health
+PASS Thrown lure diverts pursuit
+PASS Fold waits quietly in cover
+PASS Exposure startles before pursuit
+PASS Steady beam cannot stun lock
+PASS Careful pickup masks nearby noise
+PASS Rummaging calls a hunter
+PASS Loot accelerates wall growth
+PASS Dark recess has less ambient light

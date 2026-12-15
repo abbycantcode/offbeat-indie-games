@@ -1,0 +1,7 @@
+log Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+log OpenGL API OpenGL ES 3.0 (WebGL 2.0 (OpenGL ES 3.0 Chromium)) - Compatibility - Using Device: WebKit - WebKit WebGL
+log Build configuration: Emscripten 6.0.12, single-threaded, no GDExtension support.
+log West Bank / WebGL · 7 sidings · 116 meshes
+PASS Transmission returned to menu, preserved save 844 390
+Public requests 168 Cloudflare Insights scripts 2
+PASS gameplay after film

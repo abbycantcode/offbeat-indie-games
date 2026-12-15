@@ -1,0 +1,81 @@
+#routeMap{inset:17% var(--edge) auto auto;width:clamp(88px,16vh,174px);height:auto;aspect-ratio:1;background:linear-gradient(130deg,#051112db,#0a1717a6);border:1px solid #bde5d043}
+.touch #routeMap{inset:22% var(--safe) auto auto;width:min(18vh,11vw)}
+#memo{position:absolute;bottom:18%;left:50%;transform:translateX(-50%);width:max-content;max-width:52%;font:1em/1.5 Code;text-transform:none;padding:.54em .84em;color:#c9f9e7;background:#0b1919ee;border-left:3px solid var(--aqua)}
+.touch #memo{max-width:36%;bottom:20%;font-size:.9em}
+#bossHUD{position:absolute;width:32%;left:34%;top:4%;color:#f8d6b8}
+#bossHUD>div:first-child{display:flex;justify-content:space-between;align-items:center}
+#bossHUD span{font:1.5em Signal;letter-spacing:.13em}
+#bossTrack{position:relative;height:clamp(6px,1.1vh,15px);background:#1c1210e6;box-shadow:0 0 0 1px #fdc0936e;margin:.36em 0 .62em}
+#bossTrack b{height:100%;display:block;background:linear-gradient(90deg,#953f27,#fb8951);transition:width .16s}
+#bossTrack:after{content:'';position:absolute;inset:0 33.333%;border-inline:3px solid #130e0b}
+#telegraph{display:block;width:max-content;margin:auto;font:1em Code;letter-spacing:.1em;padding:.35em .7em;color:#b6ffdf;background:#101817e8}
+.warning #telegraph{background:#b94115;color:white}
+#hud:has(#bossHUD:not([hidden])) #notice{top:23%}
+.operating #hud>:not(#console){visibility:hidden}
+#console{position:absolute;inset:0;display:grid;place-items:center;background:radial-gradient(ellipse,#09120fe0,#040707b5);pointer-events:auto;--status:#ffae6a}
+#interlock{font-size:clamp(12px,min(1.39vw,2.65vh),22px);width:min(39em,88vw);padding:1.7em 2.3em 1.95em;background:repeating-linear-gradient(0deg,#c9f9e304 0px 1px,transparent 1px 4px),linear-gradient(133deg,#20302d,#0a1415 70%);position:relative;border:1px solid #a7b7a266;box-shadow:0 0 0 5px #0a100f,0 0 0 6px #5e665e,0 20px 60px #000;letter-spacing:.1em}
+#interlock:before,#interlock:after{content:'';position:absolute;inset:.48em;bottom:auto;height:.42em;background:radial-gradient(circle,#6d7770 31%,#030808 44%,transparent 64%) 0 0/.5em .5em no-repeat,radial-gradient(circle,#6d7770 31%,#030808 44%,transparent 64%) 100% 0/.5em .5em no-repeat}
+#interlock:after{bottom:.48em;top:auto}
+#interlock.solved{--status:#92ffcd}
+#interlock header,#interlock footer{display:flex;align-items:center;justify-content:space-between}
+#interlock header{font-size:.87em;color:var(--status);border-bottom:1px solid #dedfcb4d;padding-bottom:.84em}
+#circuit:before{content:'';display:inline-block;width:.6em;height:.6em;margin-right:.7em;background:currentColor;box-shadow:0 0 .7em currentColor}
+#problem{font:400 2.47em/1.15 Iron;letter-spacing:.03em;margin:.48em 0 .2em}
+#clue{font:1em/1.38 Code;letter-spacing:0;text-transform:none;margin:0;min-height:2.78em;color:#c1d4cc}
+#instrument{display:flex;gap:.76em;margin:1em 0 0}
+#instrument button{position:relative;flex:1;height:7.4em;flex-direction:column;gap:.32em;border:1px solid #7a9083;background:linear-gradient(156deg,#2f3e39,#131e1d);border-radius:3px;box-shadow:inset 0 2px #eaffcf1a,0 5px 0 #030606;color:#e2d9c7}
+#instrument kbd{position:absolute;left:.55em;top:.55em;font-size:.72em;opacity:.7}
+#instrument .lit{color:#a0ffcd;border-color:#95dfbe;background:linear-gradient(165deg,#365b4d,#12332a);box-shadow:0 0 14px #8fffd621,inset 0 0 20px #76f8bc15}
+#instrument button:enabled:hover,#interlock footer button:hover{color:#ffc390;border-color:#ffad60}
+#instrument button:active{transform:translateY(3px)}
+#instrument svg,.heat{width:3.3em;height:3.3em;stroke-width:2.5;transition:transform .18s}
+.heat{display:flex;flex-direction:column-reverse;gap:7%;padding:.26em}
+.heat b{flex:1;background:#070f10}
+.heat .filled{background:#fe9555;box-shadow:0 0 .28em #ff853c80}
+.lit .filled{background:currentColor}
+#signal{color:var(--status);font-size:.94em;text-align:center;letter-spacing:.07em;margin:1.45em 0 1.28em;white-space:pre}
+#interlock footer{border-top:1px solid #dedfcb4d;padding-top:1em}
+#interlock footer button{font-size:.93em;min-height:2.9em;padding:0 .9em;border:1px solid #bacfba55}
+#interlock footer button:last-child{margin-left:auto}
+#interlock.solved footer button:last-child{border-color:var(--status);color:var(--status)}
+.touch #console kbd{display:none}
+.touch #interlock footer button{min-height:40px;min-width:100px}
+@media(max-height:510px){
+ #interlock{font-size:clamp(11px,3.33vh,15px);padding:1em 1.6em}
+ #interlock header{padding-bottom:.54em}
+ #problem{margin:.3em 0 .15em;font-size:2em}
+ #instrument{margin:.55em 0 0}
+ #instrument button{height:6.3em}
+ #instrument svg,.heat{width:2.9em;height:2.9em}
+ #signal{margin:1.04em 0 .8em}
+ #interlock footer{padding-top:.6em}
+ #bossHUD{width:29%;left:35.5%;top:3%}
+ #bossHUD span{font-size:1.22em}
+ #telegraph{font-size:.92em}
+}
+#torch{position:absolute;top:14.1%;left:var(--edge);font:1em Code;letter-spacing:.03em;gap:.65em;padding:.45em .68em;background:#091211ad;border:1px solid #b6c8bc54;color:#cccabc}
+#torch svg{width:1.65em;height:1.65em}
+#torch kbd{font-size:.86em}
+#torch small{font-size:.92em}
+#torch i{height:.48em;width:4.2em;background:#a6bdb130;display:block}
+#torch i b{display:block;height:100%;width:var(--charge);background:currentColor}
+#torch.lit{color:#ffe7b0;border-color:#eabe7a99}
+#torch.lit svg{filter:drop-shadow(0 0 4px #ffc781b3)}
+#torch.low{color:#ff8656}
+.touch #torch{width:var(--pad);height:var(--pad);border-radius:50%;top:auto;left:calc(var(--edge) + var(--pad)*2.42);bottom:40%;padding:0;background:#081415ad;border-color:#e1e7df8c}
+.touch #torch svg{width:61%;height:61%}
+.touch #torch kbd,.touch #torch i{display:none}
+.touch #torch small{position:absolute;right:-.33em;bottom:-.04em;font:11px Code;background:#122120e3;padding:.07em .31em;border-radius:3px}
+.touch #torch.lit{border-color:#f6be6a;background:#82602d88}
+
+#awareness.infected{color:#ffb789;background:#311008df;padding:.4em .66em;border-left:2px solid #fe8553}
+#slots.expanded button{padding-inline:.5em;gap:.32em}
+#slots.expanded button:not(.selected) span,#slots.expanded [data-key=b] span{display:none}
+.touch #slots.expanded button{min-width:var(--pad);padding-inline:.5em;gap:.23em}
+.touch #slots.expanded button:not(.selected) strong{display:none}
+.touch #slots.expanded button svg{width:1.75em}
+.touch #slots.expanded button[data-key=b] svg{width:1.14em}
+@media(max-width:760px){
+ .touch #slots.expanded{gap:2px}
+ .touch #slots.expanded button{padding-inline:.24em}
+}

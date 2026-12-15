@@ -1,0 +1,91 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+PASS Pumpworks / power opens shutter
+PASS Pumpworks / cab interlock
+PASS Pumpworks / all destinations reachable
+PASS Pumpworks / entry walls solid
+PASS Pumpworks / only one supply drop
+PASS Pumpworks / indoor track culling
+PASS Pumpworks / filter restores air and power
+PASS Pumpworks / crew record
+PASS Pumpworks / console suspends exposure
+PASS Pumpworks / disconnect leaves lock intact
+PASS Pumpworks / accepted solution
+PASS Pumpworks / departure
+PASS Gear loft / power opens shutter
+PASS Gear loft / cab interlock
+PASS Gear loft / all destinations reachable
+PASS Gear loft / entry walls solid
+PASS Gear loft / only one supply drop
+PASS Gear loft / indoor track culling
+PASS Gear loft / filter restores air and power
+PASS Gear loft / crew record
+PASS Gear loft / console suspends exposure
+PASS Gear loft / disconnect leaves lock intact
+PASS Gear loft / accepted solution
+PASS Gear loft / departure
+PASS Registry / power opens shutter
+PASS Registry / cab interlock
+PASS Registry / all destinations reachable
+PASS Registry / entry walls solid
+PASS Registry / only one supply drop
+PASS Registry / indoor track culling
+PASS Registry / filter restores air and power
+PASS Registry / crew record
+PASS Registry / console suspends exposure
+PASS Registry increments only the selected wheel
+PASS Registry wraps and stays locked
+PASS Registry reset
+PASS Registry / disconnect leaves lock intact
+PASS Registry / accepted solution
+PASS Registry / departure
+PASS Isolation / power opens shutter
+PASS Isolation / cab interlock
+PASS Isolation / all destinations reachable
+PASS Isolation / entry walls solid
+PASS Isolation / only one supply drop
+PASS Isolation / indoor track culling
+PASS Isolation / filter restores air and power
+PASS Isolation / crew record
+PASS No ward code bypass
+PASS Isolation / console suspends exposure
+PASS Isolation / wrong order clears input
+PASS Isolation / disconnect leaves lock intact
+PASS Isolation / accepted solution
+PASS Isolation / departure
+PASS Nursery / power opens shutter
+PASS Nursery / cab interlock
+PASS Nursery / all destinations reachable
+PASS Nursery / entry walls solid
+PASS Nursery / only one supply drop
+PASS Nursery / indoor track culling
+PASS Nursery / filter restores air and power
+PASS Nursery / crew record
+PASS Nursery / console suspends exposure
+PASS Nursery / disconnect leaves lock intact
+PASS Nursery / accepted solution
+PASS Nursery / departure
+PASS Kiln / power opens shutter
+PASS Kiln / cab interlock
+PASS Kiln / all destinations reachable
+PASS Kiln / entry walls solid
+PASS Kiln / only one supply drop
+PASS Kiln / indoor track culling
+PASS Kiln / filter restores air and power
+PASS Kiln / crew record
+PASS Kiln / console suspends exposure
+PASS Kiln / disconnect leaves lock intact
+PASS Kiln / accepted solution
+PASS Cannot escape after kiln alone
+PASS Checkpoint starts with supplies
+PASS Shell blocks damage
+PASS First phase cannot be skipped
+PASS Standing in spores takes damage
+PASS Intake Hall death
+PASS Retry at the intake hall
+PASS Sidestepping evades spores
+PASS Third phase begins with pulse
+PASS Jump evades ring
+PASS Boss defeat unseals gate
+PASS Arena can be left
+PASS All six tags change ending

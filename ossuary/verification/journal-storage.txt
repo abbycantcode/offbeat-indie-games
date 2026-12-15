@@ -1,0 +1,3 @@
+PASS damaged entry does not crash menu or overwrite on cancel
+PASS old tab cannot silently replace a newer save
+PASS blocked browser storage handled and warned

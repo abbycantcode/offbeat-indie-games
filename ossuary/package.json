@@ -1,0 +1,27 @@
+{
+  "name": "ossuary",
+  "version": "1.0.0",
+  "description": "The Ossuary Line, a single-threaded Godot Web game",
+  "private": true,
+  "scripts": {
+    "build": "./build.sh",
+    "test": "python3 tools/playthrough.py && python3 tools/playthrough.py mobile",
+    "test:wings": "godot --headless --path game --script ../tools/wings_checks.gd",
+    "test:salvage": "python3 tools/salvage_browser.py && python3 tools/salvage_browser.py mobile",
+    "test:combat": "godot --headless --path game --script ../tools/combat_checks.gd && python3 tools/combat_browser.py && python3 tools/combat_browser.py mobile",
+    "test:survival": "godot --headless --path game --script ../tools/survival_checks.gd && python3 tools/retry_browser.py",
+    "test:depths": "godot --headless --path game --script ../tools/depth_checks.gd && python3 tools/burst_browser.py && python3 tools/burst_browser.py mobile",
+    "preview": "python3 -m http.server 8152 --bind 127.0.0.1 --directory ../dist",
+    "test:hollows": "godot --headless --path game --script ../tools/hollow_checks.gd && python3 tools/hunt_browser.py && python3 tools/hunt_browser.py mobile",
+    "test:slough": "godot --headless --path game --script ../tools/slough_checks.gd && python3 tools/slough_browser.py && python3 tools/slough_browser.py mobile",
+    "test:live": "python3 tools/live_check.py && python3 tools/slough_browser.py live && python3 tools/playthrough.py mobile live salvo",
+    "test:save": "godot --headless --path game --script ../tools/journal_checks.gd && python3 tools/journal_browser.py && python3 tools/journal_browser.py mobile && python3 tools/journal_storage.py"
+  },
+  "devDependencies": {
+    "@fontsource/anton": "^5.3.1",
+    "@fontsource/barlow-condensed": "^5.3.1",
+    "@fontsource/ibm-plex-mono": "^5.3.2",
+    "@gltf-transform/cli": "^4.5.1",
+    "fflate": "^0.8.4"
+  }
+}

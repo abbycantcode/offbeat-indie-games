@@ -60,7 +60,7 @@ const entries = [
   [
     'Shore crab',
     'Street level',
-    'The lowest residents of Bell Street. Stoop over the paving stones to make out their tracks.',
+    'The lowest residents of Low Quay. Stoop over the paving stones to make out their tracks.',
     1.79,
     0,
     0.33,
@@ -87,7 +87,7 @@ const entries = [
   [
     'Stinger',
     'Hazard · One pulse',
-    'Leave space beneath the bell. Its filaments hang almost three metres below the light. A single sting tears a seal and costs seven seconds of air.',
+    'Swim above it. The filaments hang almost three metres below the light. A single sting tears a seal and costs seven seconds of air.',
     3.87,
     0,
     0.04,

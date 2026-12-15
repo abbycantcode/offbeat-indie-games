@@ -148,7 +148,7 @@ strong {
   background:
     linear-gradient(90deg, #020a0beb, #040e0f8f 30%, #040e0f12 57%, transparent 90%),
     linear-gradient(0deg, #02090bec, transparent 22%, transparent 85%, #02090b70),
-    url(bell-street.webp) 55% 50% / cover;
+    url(bell-street.webp?v=9) 55% 50% / cover;
 }
 .playing #cover {
   display: none;
@@ -808,7 +808,7 @@ kbd {
   #cover {
     background:
       linear-gradient(0deg, #010b0df5, #03101280 58%, transparent 85%, #03101252),
-      url(bell-street.webp) 70% 50% / cover;
+      url(bell-street.webp?v=9) 70% 50% / cover;
   }
   #screen.home {
     align-items: end;

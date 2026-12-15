@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+ <defs><linearGradient id="patina" x2=".35" y2="1"><stop stop-color="#263934"/><stop offset="1" stop-color="#091213"/></linearGradient></defs>
+ <rect x="7" y="7" width="242" height="242" rx="57" fill="url(#patina)"/>
+ <rect x="16" y="16" width="224" height="224" rx="50" fill="none" stroke="#977755" stroke-width="3"/>
+ <path d="M47 63L111 128L47 193M209 63L145 128L209 193" stroke="#ffab66" stroke-width="12" fill="none"/>
+ <path d="M78 55L128 105L178 55M78 201L128 151L178 201" stroke="#faeccc" stroke-width="8" fill="none"/>
+ <path d="M128 111L145 128L128 145L111 128Z" fill="#ffab66"/>
+ <path d="M103 57H153M103 199H153M115 73H141M115 183H141" stroke="#ffab66" stroke-width="6"/>
+</svg>

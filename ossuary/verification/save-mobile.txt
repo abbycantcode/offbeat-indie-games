@@ -1,0 +1,8 @@
+http://127.0.0.1:8152/ (844, 390)
+PASS station autosave Cistern 84 0 22 1
+Reopened CONTINUE
+CISTERN  ·  84 HP
+PASS full browser restart retained loadout, supplies, hull, station, loot and sleepers
+PASS save and quit, warm continue
+PASS confirmed replacement
+PASS no JS, WebGL, WASM or HTTP errors

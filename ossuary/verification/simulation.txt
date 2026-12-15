@@ -1,0 +1,21 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+PASS closed monorail
+PASS idle rail overgrown
+PASS exposure kills
+PASS checkpoint restores run
+PASS auxiliary power calls Cantor
+PASS prolonged noise damages hull
+PASS battery reduces noise
+PASS station stop
+PASS no distant loot
+PASS sneak passes quietly
+PASS footstep attracts Listener
+PASS lure overrides last noise
+PASS case contains fuse and supplies
+PASS relay powered
+PASS pumps balanced
+PASS boarding saves leg
+PASS patch consumes scrap
+PASS Cantor kills
+PASS retry starts at restored station

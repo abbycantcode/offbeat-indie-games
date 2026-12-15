@@ -1,0 +1,28 @@
+log Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+log OpenGL API OpenGL ES 3.0 (WebGL 2.0 (OpenGL ES 3.0 Chromium)) - Compatibility - Using Device: WebKit - WebKit WebGL
+log Build configuration: Emscripten 6.0.12, single-threaded, no GDExtension support.
+aim 0.07 0.596 1.33 Scavenge 100
+aim -0.42 0.501 15.96  100
+aim 0.0 0.502 7.34  100
+aim 0.0 0.51 1.22 Fit fuse 100
+PASS A +10 rounds   /   +2 lures   /   +1 scrap 
+PASS T Crew tag   1 / 6 OREN • Pump crew    /    We sealed the drains. It came up through the taps.
+PASS filter recharges lamp 47 96
+PASS F Air flushed  /  Light +24s  /  +26% cell  /  +1 coal 
+Panel solved 0 Pumpworks 3 finds
+Wing 0 S 12.31 -1.25 [4.5, 4.18, 0.03]
+Wing 0 S 12.31 -1.25 [4.5, 4.18, 1.28]
+Wing 0 S 12.31 -0.61 [4.5, 4.18, 2.53]
+Wing 0 S 12.31 0.0 [4.5, 4.18, 3.14]
+Wing 0 S 10.97 0.43 [4.5, 2.66, 3.14]
+Wing 0 S 10.95 0.0 [4.5, 2.66, 2.71]
+Wing 0 S 7.79 -0.21 [3.87, 1.28, 2.71]
+Wing 0 S 7.77 -0.0 [3.87, 1.28, 2.92]
+aim -0.06 0.463 19.09  100
+aim -0.11 0.5 19.07  100
+aim -0.0 0.489 13.1  100
+aim -0.03 0.456 8.72  100
+aim -0.13 0.5 8.7  100
+aim -0.0 0.497 1.26 Board 100
+PASS return to cab and ride to The Mill with crew tag
+PASS all side rooms, disconnect, resume, solve 844 390

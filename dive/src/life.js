@@ -447,7 +447,7 @@ export function seaLife(world, d, index, root, state) {
   state.models = new Map(ecology.subjects.map((item) => [item.name, item.o]));
   state.models.set('Stinger', medusa);
   state.models.set(index > 1 ? 'Lantern maw' : 'Raker', monster);
-  // Each plume rises out of a physical coupling, past the bell and towards the surface.
+  // Each plume rises out of a physical coupling, towards the surface.
   const particles = [],
     seeds = [];
   const perVent = 56;

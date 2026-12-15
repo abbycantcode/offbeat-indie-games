@@ -1,3 +1,4 @@
+import { buildStation } from './stations.js';
 import { chamber, facade, escapingAir } from './chamber.js';
 import { archaeology } from './patina.js';
 import { cabinet } from './instruments.js';
@@ -32,7 +33,7 @@ export function city(world, d, index, root, homes, jobs) {
     return g;
   };
   const reserved = [...homes, ...jobs].map((o) => o.p);
-  const [bx, by, bz] = d.bell;
+  const stationZ = d.station[2];
   let B = new Batch();
   const finish = () => {
     if (B.k.length) B.mesh(mat, root);
@@ -217,91 +218,6 @@ export function city(world, d, index, root, homes, jobs) {
     ports.push({ s, meter, light: shine(x, y + 1.35, z + 0.17, 5, 0x4fffe4, 0.75) });
     world.shadow(x, z, 4, 3);
   }
-  function bell() {
-    const x = bx,
-      z = bz,
-      y = by;
-    const profile = [
-      [0, 5],
-      [0.9, 4.95],
-      [1.86, 4.53],
-      [2.33, 4.1],
-      [2.78, 3.12],
-      [3.14, 1.33],
-      [3.53, 0.63],
-      [4.08, 0.24],
-      [4.14, -0.05],
-      [3.91, -0.16],
-      [3.58, -0.04],
-      [3.06, 0.65],
-      [2.54, 2.92],
-      [1.59, 3.91],
-      [0, 4.35],
-    ];
-    const shell = new T.LatheGeometry(
-      profile.map((a) => new T.Vector2(...a)),
-      76,
-    );
-    for (let i = 0; i < shell.attributes.uv.count; i++) {
-      let yPos = shell.attributes.position.getY(i);
-      shell.attributes.uv.setXY(
-        i,
-        shell.attributes.uv.getX(i) * 3 + 0.61,
-        Math.max(0.001, Math.min(0.999, (yPos - 0.82) / 3.22)),
-      );
-    }
-    B.add(shell, x, y, z, 1, 1, 1, 0xe5ba82, 18);
-    block(x, z, 6.55, 6.55, y + 5.2, y + 0.61);
-    for (const [h, r] of [
-      [0.08, 4.11],
-      [0.42, 3.82],
-      [1, 3.37],
-      [4.41, 2.07],
-    ]) {
-      const t = new T.TorusGeometry(r, h === 1.35 ? 0.055 : 0.115, 7, 64);
-      B.add(t, x, y + h, z, 1, 1, 1, bronze, 5, half);
-    }
-    for (let j = 0; j < 24; j++) {
-      const a = (j * tau) / 24,
-        s = Math.sin(a),
-        c = Math.cos(a);
-      B.ball(x + s * 3.57, y + 0.65, z + c * 3.57, 0.082, 0.1, 0.083, bronze, 5);
-    }
-    B.ring(x, y + 5.41, z, 0.78, bronze, 5);
-    B.tube(x, y + 0.33, z, 3.62, 0.079, gold, 6);
-    B.tube(x, y - 0.41, z, 0.16, 1.57, bronze, 5);
-    B.ball(x, y - 1.09, z, 0.4, 0.48, 0.4, bronze, 5);
-    const top = y + 6.5;
-    for (let sign of [-1, 1]) {
-      for (let f of [-1, 1]) {
-        const xx = x + sign * 6.76,
-          zz = z + f * 1.37;
-        B.box(xx, top / 2 - 0.54, zz, 0.49, top + 1.55, 0.49, rust, 2);
-        B.box(xx, 1, zz, 1.1, 2.5, 1.14, stone);
-        block(xx, zz, 0.48, 0.48, top);
-        for (let i = 0; i < top - 1; i += 2)
-          B.bar(new V(xx, i, zz), new V(xx, i + 2, z - f * 1.37), 0.22, 0x956d49, 2, true);
-        B.bar(new V(xx, top - 4.4, zz), new V(xx - sign * 3.5, top, zz), 0.26, coal, 2, true);
-      }
-      B.box(x, top, z + sign * 1.37, 14.64, 0.38, 0.41, rust, 2);
-      B.box(x, top + 1.14, z + sign * 1.37, 14.64, 0.26, 0.28, rust, 2);
-      for (let i = 0; i < 14; i++)
-        B.bar(
-          new V(x + i - 7, top, z + sign * 1.37),
-          new V(x + i - 6, top + 1.1, z + sign * 1.37),
-          0.18,
-          rust,
-          2,
-          true,
-        );
-    }
-    B.box(x, top, z, 1, 0.52, 3.18, coal, 2);
-    shine(x, y - 0.83, z, 11, 0xffbf56, 0.91);
-    shine(x, y - 3, z, 8, 0xffbb49, 0.31);
-    for (let h = 0; h < 6; h++)
-      B.ring(x + 4.9, top - 0.34 - h * 0.35, z + 1.35, 0.26, bronze, 5, 0, (h % 2) * half);
-    cable(new V(x - 3, y, z), new V(x - 8, 0.2, z + 4), 2, 0.072, 0xb04629);
-  }
   function telegraph(x, z) {
     const h = rnd(8, 13);
     B.tube(x, h * 0.5 - 0.3, z, 0.135, h + 0.8, wood, 1);
@@ -330,7 +246,7 @@ export function city(world, d, index, root, homes, jobs) {
   geo.computeVertexNormals();
   B.add(geo, 0, 0, 0, 1, 1, 1, 0xc2bba0, 0);
   finish();
-  bell();
+  buildStation(B, d, index, block, shine);
   finish();
   for (const h of homes) {
     const p = h.p;
@@ -342,7 +258,7 @@ export function city(world, d, index, root, homes, jobs) {
   for (let side of [-1, 1]) {
     let last;
     for (let z = -98; z < 95; z += 24) {
-      let pole = telegraph(side * 7.4, z);
+      let pole = telegraph(side * (z >= 70 ? 10.7 : 7.4), z);
       if (last) {
         for (const k of [-1, 1]) {
           const off = new V(k, 0, 0);
@@ -350,7 +266,7 @@ export function city(world, d, index, root, homes, jobs) {
         }
       }
       last = pole;
-      if (rand() < 0.55 && Math.abs(z - bz) > 9) vehicle(side * 3.2, z + 5);
+      if (rand() < 0.55 && Math.abs(z - stationZ) > 9) vehicle(side * 3.2, z + 5);
     }
   }
   // Above the old curb runs the municipal air main.

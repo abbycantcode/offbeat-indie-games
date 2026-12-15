@@ -1,0 +1,12 @@
+log Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+log OpenGL API OpenGL ES 3.0 (WebGL 2.0 (OpenGL ES 3.0 Chromium)) - Compatibility - Using Device: WebKit - WebKit WebGL
+log Build configuration: Emscripten 6.0.12, single-threaded, no GDExtension support.
+aim 0.07 0.601 1.53 Scavenge 100
+aim -0.42 0.501 16.14  100
+aim 0.0 0.502 7.7  100
+aim 0.01 0.513 1.49 Fit fuse 100
+PASS quiet approach 2 100
+PASS exposure wakes Fold 97
+PASS indoor damage 88
+PASS lure and disturbed nest 2
+PASS corner encounter 1280 720

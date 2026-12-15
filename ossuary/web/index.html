@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#090f10">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>The Ossuary Line</title>
+<meta name="description" content="Drive the last draisine across a flooded city. Six stations stand between you and West Bank. Play the 3D survival game in your browser. Audio generated with ElevenLabs.">
+<link rel="icon" href="seal.svg" type="image/svg+xml">
+<link rel="preload" href="anton.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="ref3-1.webp" as="image">
+<link rel="stylesheet" href="line.css">
+<link rel="stylesheet" href="interiors.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+ <symbol id="light" viewBox="0 0 32 32"><g transform="rotate(42 16 16)"><path d="M10 10h12v5l-3 3v10h-6V18l-3-3zm0 3h12m-6 6v2"/><path d="M16 6V2m5 5 2-4M11 7 9 3"/></g></symbol>
+ <symbol id="gun" viewBox="0 0 40 24"><path fill="currentColor" stroke="none" d="M2 3h28v-2h3v2h5v8h-9l-2 4h-8l-2 7H7l2-8-3-3H2zm17 8 1 2h5l1-2z"/><path d="M7 6h7" stroke="#111a18"/></symbol>
+ <symbol id="blade" viewBox="0 0 40 24"><path fill="currentColor" stroke="none" d="m1 15 11-4-1-4 3-1 2 3L39 2q-4 9-12 11l-9 2 1 4-3 1-2-4-11 5z"/><path d="m17 13 14-5" stroke="#192321"/></symbol>
+ <symbol id="choir" viewBox="0 0 40 26"><path fill="currentColor" stroke="none" d="M1 10h6V8h9V6h4l2 2h5l2 2h9v3H27l-2 2h-7l3 6-5 1-3-7H9l-4 5H1l3-7H1z"/><path d="M20 4h5v4M30 9v5m3-5v5" stroke-width="1.6"/></symbol>
+ <symbol id="fire" viewBox="0 0 32 32"><circle cx="16" cy="16" r="10"/><circle fill="currentColor" cx="16" cy="16" r="2"/><path d="M16 1v9m0 12v9M1 16h9m12 0h9" stroke-width="2.4"/></symbol>
+ <symbol id="twin" viewBox="0 0 32 32"><path stroke-width="2.4" d="m9 24 6-17m2 17 6-17"/><path d="M3 10V4h6M23 28h6v-6"/></symbol>
+ <symbol id="sight" viewBox="0 0 32 32"><path d="M3 12V5h9m8 0h9v7m0 8v7h-9m-8 0H3v-7"/><circle cx="16" cy="16" r="6"/><circle cx="16" cy="16" r="1" fill="currentColor"/></symbol>
+ <symbol id="reload" viewBox="0 0 32 32"><path d="M26 9A12 12 0 1 0 28 19M27 3v8h-8" stroke-width="2.5"/><path d="M14 11h4v11h-4zm2-3v3"/></symbol>
+ <symbol id="leap" viewBox="0 0 32 32"><circle fill="currentColor" cx="17" cy="5" r="2.7"/><path stroke-width="3.3" d="m5 16 6-6 8 1 8-7M15 11l-3 8 9 1 3 7m-12-8-4 7H3"/></symbol>
+ <symbol id="duck" viewBox="0 0 32 32"><circle cx="20" cy="6" r="3" fill="currentColor"/><path stroke-width="3.2" d="m17 11-8 8h11l-4 8m-7-8 3 6-8 2m11-14 5 3 7-2"/><path d="M4 30h24"/></symbol>
+ <symbol id="hand" viewBox="0 0 32 32"><path d="m9 15-5-3q-4 1 0 6l8 11h12l4-10V9a2 2 0 0 0-4 0v6-10a2.5 2.5 0 0 0-5 0v9V4a2.5 2.5 0 0 0-5 0v10-7a2.5 2.5 0 0 0-5 0z"/></symbol>
+ <symbol id="vial" viewBox="0 0 32 32"><path d="m7 20 13-13 6 6L13 26l-6-6Zm9-13 10 10m-3-7 5-5m-3-3 5 5M4 29l6-6m1-6 3 3m1-7 3 3" stroke-width="2.4"/></symbol>
+ <symbol id="take" viewBox="0 0 32 32"><path d="M3 12h26v17H3zM11 12V8h10v4m-9 8h8m-4-4v8M16 1v5m-3-3 3 3 3-3" stroke-width="2.6"/></symbol>
+ <symbol id="lure" viewBox="0 0 32 32"><path d="M7 9h12v17H7zm-1 0h14M6 26h14M9 14h8m6-3q6 6 0 12m3-16q10 10 0 20" stroke-width="2.3"/></symbol>
+ <symbol id="vital" viewBox="0 0 32 32"><path d="M16 27 5 16C-4 5 9-1 16 8c7-9 20-3 11 8Z" fill="currentColor"/><path stroke="#132526" d="M3 15h8l3-4 3 9 3-5h10"/></symbol>
+ <symbol id="go" viewBox="0 0 32 32"><path d="M7 5 19 16 7 27m11-22 11 11-11 11" stroke-width="4"/></symbol>
+ <symbol id="stopper" viewBox="0 0 32 32"><rect fill="currentColor" x="7" y="7" width="18" height="18"/></symbol>
+ <symbol id="power" viewBox="0 0 32 32"><path fill="currentColor" d="M18 2 5 19h9l-2 11 15-18H17Z"/></symbol>
+ <symbol id="coal" viewBox="0 0 32 32"><path fill="currentColor" d="M15 2q3 7-4 12l-2-5c-11 15 2 20 6 20-4-4-2-7 2-11q6 7 2 11C31 25 31 13 15 2Z"/></symbol>
+ <symbol id="fix" viewBox="0 0 32 32"><path d="M19 14a8 8 0 0 1 8-11l-5 6 2 3 6-4a8 8 0 0 1-10 10L8 29l-5-5Z" fill="currentColor"/></symbol>
+
+ <symbol id="phones" viewBox="0 0 24 24"><path d="M3 15v-3a9 9 0 0 1 18 0v3M7 13H5q-2 0-2 2v3q0 2 2 2h2zM17 13h2q2 0 2 2v3q0 2-2 2h-2z"/></symbol>
+ <symbol id="expand" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></symbol>
+ <symbol id="speaker" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3z"/><path class="waves" d="M16 8q4 4 0 8m3-11q6 7 0 14"/><path class="mute" d="m16 9 6 6m0-6-6 6"/></symbol>
+ <symbol id="pauseSvg" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="3"/></symbol>
+ <symbol id="backSvg" viewBox="0 0 24 24"><path d="M21 12H3m8-8-8 8 8 8"/></symbol>
+ <symbol id="track" viewBox="0 0 120 28"><path d="M0 24h29L49 4h71" stroke-width="3"/><g fill="#111" stroke-width="3"><circle cx="23" cy="24" r="3.2"/><circle cx="54" cy="4" r="3.2"/><circle cx="85" cy="4" r="3.2"/><circle cx="116" cy="4" r="3.2"/></g></symbol>
+ <clipPath id="frame" clipPathUnits="objectBoundingBox">
+   <path fill-rule="evenodd" clip-rule="evenodd" d="M0 0H1V1H0Z M0 .216L.181 .216Q.192 .216 .196 .236L.249 .651Q.254 .671 .241 .673H0Z M.281 .214H.682Q.703 .215 .699 .25L.665 .644Q.664 .671 .644 .673H.317Q.301 .671 .299 .651L.261 .253Q.255 .214 .281 .214Z M1 .022L.806 .176Q.796 .18 .791 .203L.722 .672Q.721 .704 .732 .723L1 1Z"/>
+ </clipPath>
+</defs>
+</svg>
+<canvas id="world" tabindex="-1" aria-label="Ossuary Line railway"></canvas>
+<div id="glass"></div>
+<div id="cabin" hidden>
+ <div id="paint"></div>
+ <div id="needle"></div><div id="radioLamp"></div>
+</div>
+<div id="vignette"></div>
+<div id="damage"></div><div id="shotFX"></div>
+<main id="hud" hidden>
+ <div id="objective"><div id="platform"></div><div id="goal"></div></div>
+ <button id="torch" data-key="lamp" aria-label="Flashlight" hidden><svg><use href="#light"/></svg><kbd>F</kbd><i><b></b></i><small></small></button>
+ <div id="readout"><span id="hull"></span><span id="tide"></span><button id="pause" aria-label="Pause"><svg><use href="#pauseSvg"/></svg></button></div>
+ <div id="meters"><div id="speed"></div><div id="battery"></div><div id="noise"></div></div>
+ <div id="pack"></div>
+ <div id="vitals"><svg><use href="#vital"/></svg><strong id="health">100</strong><i role="meter" aria-label="Health" aria-valuemin="0" aria-valuemax="100"><b></b></i></div>
+ <div id="awareness"></div>
+ <div id="notice"></div><div id="caption"></div>
+ <div id="marker" hidden><b></b><span></span></div>
+ <div id="reticle" hidden><b></b><i></i><em></em><span></span></div>
+ <div id="impact" hidden></div><div id="confirm" hidden></div><div id="enemyLife" hidden><b></b></div>
+ <div id="progress" hidden><span></span><i></i></div>
+ <div id="stick"><div></div></div>
+ <div id="slots">
+   <kbd id="swapHint">Q</kbd>
+   <button data-key="1" aria-label="Equip knife"><kbd>1</kbd><svg><use href="#blade"/></svg></button>
+   <button data-key="2" aria-label="Equip pistol"><kbd>2</kbd><svg><use href="#gun"/></svg><strong id="mag"></strong><span id="reserve"></span></button>
+   <button data-key="3" aria-label="Equip Choir automatic rifle" hidden><kbd>3</kbd><svg><use href="#choir"/></svg><strong id="rounds"></strong><span id="stockpile"></span></button>
+   <button data-key="b" aria-label="Toggle two-shot burst"><kbd>B</kbd><svg><use href="#twin"/></svg><span>Single</span></button>
+ </div>
+ <div id="actions">
+   <button data-key="patch" aria-label="Repair hull"><svg><use href="#fix"/></svg><kbd>R</kbd><span>Patch</span></button>
+   <button data-key="p" aria-label="Throw lure"><svg><use href="#lure"/></svg><kbd>P</kbd><small></small></button>
+   <button data-key="c" aria-label="Toggle crouch"><svg><use href="#duck"/></svg><kbd>C</kbd></button>
+   <button data-key="f" aria-label="Switch power"><svg><use href="#coal"/></svg><kbd>F</kbd><span>Fire coal</span></button>
+   <button data-key="e" aria-label="Interact"><svg><use href="#go"/></svg><kbd>E</kbd><span>Engage drive</span></button>
+   <button data-key="g" aria-label="Collect syringe"><svg><use href="#take"/></svg><kbd>G</kbd><span>Collect syringe</span><small></small></button>
+   <button data-key="h" aria-label="Use syringe"><svg><use href="#vial"/></svg><kbd>H</kbd><small></small></button>
+   <button data-key="r" aria-label="Reload"><svg><use href="#reload"/></svg><kbd>R</kbd></button>
+   <button data-key="jump" aria-label="Jump"><svg><use href="#leap"/></svg></button>
+   <button data-key="aim" aria-label="Focus view"><svg><use href="#sight"/></svg></button>
+   <button data-key="attack" aria-label="Attack"><svg><use href="#fire"/></svg></button>
+ </div>
+ <canvas id="routeMap" aria-label="Surveyed corridors" width="224" height="224" hidden></canvas>
+ <div id="memo" hidden></div>
+ <div id="bossHUD" hidden>
+  <div><span>The Kiln Host</span><small id="phaseNum"></small></div>
+  <div id="bossTrack" role="meter" aria-label="Kiln Host" aria-valuemin="0" aria-valuemax="1080"><b></b></div>
+  <strong id="telegraph"></strong>
+ </div>
+ <div id="console" role="dialog" aria-modal="true" aria-label="Station interlock" hidden>
+  <div id="interlock">
+   <header><span id="ident"></span><span id="circuit"></span></header>
+   <h2 id="problem"></h2><p id="clue"></p>
+   <div id="instrument"></div>
+   <div id="signal" role="status"></div>
+   <footer><button id="restart"><kbd>R</kbd><span>Reset</span></button><button id="disconnect"></button></footer>
+  </div>
+ </div>
+</main>
+<div id="cinema" hidden>
+ <div id="frameBlack"></div>
+ <div id="stopName"><small></small><strong></strong><i></i></div>
+ <div id="endCard"><strong>The Ossuary Line</strong><span>West Bank &nbsp; / &nbsp; 1,344 m</span></div>
+ <div id="filmCaption"></div>
+ <button id="cut">Skip</button>
+</div>
+<div id="sleeve"><div id="cover"></div></div>
+<canvas id="weather" aria-hidden="true"></canvas>
+<div id="scrim"></div>
+<div id="menu">
+ <section id="home">
+   <h1 aria-label="The Ossuary Line">
+    <span id="the">THE</span>
+    <span>OSSUARY</span>
+    <span id="last">LINE<svg aria-hidden="true"><use href="#track"/></svg></span>
+   </h1>
+   <nav id="choices">
+    <button id="continue" hidden>Continue <span id="saveInfo"></span></button>
+    <button id="begin" class="chosen">Begin journey</button>
+    <button id="film">Transmission</button>
+    <button id="guide">Field manual</button>
+    <button id="options">Settings</button>
+   </nav>
+   <p id="saveWarn" role="status" hidden></p>
+ </section>
+ <section id="replace" hidden>
+  <h2>New journey?</h2><p>Starting over replaces your saved journey on this device.</p>
+  <nav><button id="keep" class="chosen">Keep save</button><button id="overwrite">Start over</button></nav>
+ </section>
+ <section id="discard" hidden>
+  <h2>Save failed</h2><p>Leave without saving the latest progress?</p>
+  <nav><button id="stay" class="chosen">Stay here</button><button id="leave">Leave without saving</button></nav>
+ </section>
+ <section id="loading" hidden><h2>Boarding</h2><p>Six relays stand between you and West Bank.</p><progress id="bar" max="100" value="0"></progress><button id="reload" hidden>Reload</button></section>
+ <section id="stop" hidden>
+  <h2>Paused</h2><p id="status"></p><p id="savedStatus" role="status"></p>
+  <nav><button id="resume" class="chosen">Resume</button><button id="crewLog">Crew ledger</button><button id="manualPause">Field manual</button><button id="setPause">Settings</button><button id="quit">Save &amp; quit</button></nav>
+ </section>
+ <section id="ledger" hidden>
+  <h2>Crew ledger</h2>
+  <p id="recovered"></p>
+  <ol id="crewList"></ol>
+  <button class="back"><svg><use href="#backSvg"/></svg>Back</button>
+ </section>
+ <section id="ending" hidden><h2></h2><p></p><nav><button id="again" class="chosen"></button><button id="return">Title screen</button></nav></section>
+ <section id="manual" hidden>
+  <h2>Field manual</h2>
+  <p>Give the wall bodies room. Light wakes some of them. Supplies and filters slow contact damage.</p>
+  <div class="columns">
+   <div><h3>In the cab</h3>
+    <p class="pc"><kbd>E</kbd> Drive, brake or disembark<br><kbd>F</kbd> Switch coal / battery<br><kbd>R</kbd> Patch hull with scrap</p>
+    <p class="phone">Tap the chevrons to drive, the square to brake and the hand to exit. Flame recharges. Lightning runs quiet.</p>
+    <p>Burn coal briefly. Fit the fuse and follow the diamond. F on foot or the torch icon toggles your light. Filters give 24 seconds.</p>
+   </div>
+   <div><h3>On the platform</h3>
+    <p class="pc"><kbd>WASD</kbd> Move · Shift sprint · Space jump · C duck<br>Left click attack · Hold right click to focus<br>Q switch · B burst · R reload · P lure<br>G collect · H heal · E interact · J ledger · Esc pause</p>
+    <p class="phone">Move with the stick. Push past its rim to sprint. Hold or tap focus, then drag fire. Tap a weapon to switch. Twin lines toggle burst. The case collects and the syringe heals.</p>
+    <p>Shots wake nests. The knife stays quiet. After station 2, hold fire with the Choir in slot 3 to hit groups.</p>
+   </div>
+  </div>
+  <button class="back"><svg><use href="#backSvg"/></svg>Back</button>
+ </section>
+ <section id="settings" hidden>
+  <h2>Settings</h2>
+  <label>Volume <input aria-label="Volume" type="range" id="volume" value="70"></label>
+  <label>Look sensitivity <input type="range" id="sens" min="25" max="180" value="90"></label>
+  <label>Radio subtitles <input type="checkbox" id="subs" checked></label>
+  <label>Low resolution <input type="checkbox" id="low"></label>
+  <label>Station arrivals <input type="checkbox" id="arrivals" checked></label>
+  <label>Camera effects <input type="checkbox" id="motion" checked></label>
+  <p class="credits">Audio generated with ElevenLabs · Surfaces from Poly Haven</p>
+  <button class="back"><svg><use href="#backSvg"/></svg>Back</button>
+ </section>
+ <div id="headphones"><svg><use href="#phones"/></svg>Headphones recommended</div>
+ <div id="tools">
+   <button id="audio" aria-label="Toggle sound" title="Toggle sound"><svg><use href="#speaker"/></svg></button>
+   <button id="full" aria-label="Toggle fullscreen" title="Toggle fullscreen"><svg><use href="#expand"/></svg></button>
+ </div>
+</div>
+<div id="rotate">
+ <svg viewBox="0 0 72 72"><rect x="14" y="20" width="44" height="29" rx="4" transform="rotate(-32 36 36)"/><path d="M10 30Q13 10 35 9m-6-6 6 6-7 6M62 42Q59 62 37 63m6 6-6-6 7-6"/></svg>
+ <h2>Rotate to landscape</h2>
+ <button id="rotateTap">Tap to enter fullscreen</button>
+</div>
+<script src="line.js"></script><script src="sound.js"></script><script src="interiors.js"></script><script src="journal.js"></script><script src="shell.js"></script>
+</body>
+</html>

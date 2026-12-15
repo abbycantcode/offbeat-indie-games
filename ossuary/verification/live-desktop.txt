@@ -1,0 +1,14 @@
+Origin https://ossuary.xf1l-labs.si/ viewport 1280 720
+log Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+log OpenGL API OpenGL ES 3.0 (WebGL 2.0 (OpenGL ES 3.0 Chromium)) - Compatibility - Using Device: WebKit - WebKit WebGL
+log Build configuration: Emscripten 6.0.12, single-threaded, no GDExtension support.
+aim 0.07 0.601 1.52 Scavenge 100
+aim -0.42 0.501 16.13  100
+aim 0.0 0.502 7.69  100
+aim 0.01 0.512 1.51 Fit fuse 100
+PASS light released a sleeper
+Contact HP 100 -> 88
+PASS contact ramp 66
+PASS clear of roots
+Public requests 71 Cloudflare Insights scripts 1
+PASS no JS/WASM/WebGL or network errors 71 requests

@@ -152,7 +152,7 @@ function home() {
   const next = progress.unlocked;
   page(
     'home',
-    '<div class="crest"><img src="bell.svg" alt="">Survival horror</div><h1>Borrowed<br>Air</h1><div class="mainmenu">' +
+    '<div class="crest"><img src="bell.svg?v=9" alt="">Survival horror</div><h1>Borrowed<br>Air</h1><div class="mainmenu">' +
       button('brief-' + next, next ? 'Continue dive' : 'Start dive') +
       button('districts', 'Districts') +
       button('manual', 'Field manual') +
@@ -266,11 +266,11 @@ function manual() {
       (touchUI
         ? 'hold the hand icon to borrow air. Hold the curved arrow to give it back.'
         : 'hold E to borrow air. Hold X to give it back.') +
-      ' Flow stops at 16 s. Release and hold again to draw from the reserve. Restore it before ringing the bell to save the household.</p>' +
+      ' Flow stops at 16 s. Release and hold again to draw from the reserve. Restore it before leaving the district to save the household.</p>' +
       '<p>The first time a flat runs dry, the pipe calls the hunters and vents two gold-rimmed bubbles. Swim through each within 45 seconds for 10 s of air. Leave space in your tank. Giving air back won’t erase a name from your dive record.</p>' +
       '<div class="brief"><span>Open the chart to pin a home. Sonar reveals hunters for five seconds and draws them to your position. A bubble decoy costs 8 s of air and distracts hunters for 6 s. Break sight behind a building and swim quietly.</span><span>A bite costs 13 s and one seal. A sting costs 7 s and one seal. The third hit ends the dive.</span>' +
       (touchUI
-        ? '<span>Burst and silent swimming stay on until you tap again, switch modes or pause. The hand appears within reach of a coupling. At the choir bell, tap the notes in order.</span>'
+        ? '<span>Burst and silent swimming stay on until you tap again, switch modes or pause. The hand appears within reach of a coupling. At the pipe organ, tap the notes in order.</span>'
         : '<span>Move the mouse to look. If you reach the edge, leave the pointer there to keep turning. Arrow keys also turn the view.</span>') +
       '</div>',
   );
@@ -469,7 +469,7 @@ function endScreen(reason) {
       'ending',
       tag(s.d.name + '  /  Line restored') +
         layout(
-          lastSector ? 'The city breathes' : 'Bell answered',
+          s.d.result,
           '<p>' +
             (lastSector
               ? all === count && !s.drained.length && s.safe === s.homes.length
@@ -500,7 +500,7 @@ function endScreen(reason) {
         : reason === 'Seal hardened'
           ? 'Fill your tank before lifting the seal. Take a direct route to the turbine.'
           : reason === 'Jellyfish sting'
-            ? 'Move above the jellyfish. The filaments hang three metres below their bells.'
+            ? 'Move above the jellyfish. The filaments trail three metres below them.'
             : 'A hunter can hear a burst swim from across a street. Break line of sight. Switch to silent swimming to dim your suit.';
     page(
       'ending',

@@ -1,6 +1,6 @@
 # Art and sound credits
 
-The menu uses an AI-generated [illustration of Bell Street](../borrowed-air/bell-street.webp). The [gameplay screenshot](../borrowed-air/bell-street.jpg) shows the same street rendered in the browser. The game builds the houses, bell, reefs and animals from geometry. The shaders animate the surface, caustics and animal motion.
+The [menu](../borrowed-air/bell-street.webp) and [preview](../borrowed-air/bell-street.jpg) use two captures of Low Quay from the Linux edition. The game builds the houses, district stations, reefs and animals from geometry. The shaders animate the surface, caustics and animal motion.
 
 ## Materials
 
@@ -9,7 +9,7 @@ The following textures come from [Poly Haven](https://polyhaven.com/license) und
 - Rob Tuytel made [Castle Brick 02 Red](https://polyhaven.com/a/castle_brick_02_red), [Concrete Moss](https://polyhaven.com/a/concrete_moss), [Coast Sand Rocks 02](https://polyhaven.com/a/coast_sand_rocks_02) and [Rusty Metal 02](https://polyhaven.com/a/rusty_metal_02).
 - Dimitrios Savva made [Weathered Plank Siding](https://polyhaven.com/a/weathered_plank_siding).
 
-The [bell relief](materials/relief.webp), [reef](materials/reef.webp), [timber](materials/timber.webp) and [tenement façade](materials/tenement.webp) use AI-generated texture maps. The game bundles local WebP copies of all nine materials.
+The [reef](materials/reef.webp), [timber](materials/timber.webp) and [tenement façade](materials/tenement.webp) use AI-generated texture maps. The game bundles local WebP copies of all eight materials.
 
 ## Audio and type
 

@@ -4,7 +4,6 @@ import boards from '../materials/weathered_plank_siding.webp';
 import iron from '../materials/rusty_metal_02.webp';
 import stone from '../materials/concrete_moss.webp';
 import brick from '../materials/castle_brick_02_red.webp';
-import relief from '../materials/relief.webp';
 import tenement from '../materials/tenement.webp';
 import timber from '../materials/timber.webp';
 import reef from '../materials/reef.webp';
@@ -154,9 +153,9 @@ const frag =
   common +
   `
 uniform sampler2D grains,steel,stucco,bricks,siding,shade;
-uniform sampler2D relief,timber,tenement,reef;
+uniform sampler2D timber,tenement,reef;
 varying vec2 st;
-uniform vec3 chime;
+uniform vec3 stationPos,stationColor;
 varying vec3 w,n,col,localPt;
 flat varying float k;
 void main(){
@@ -174,9 +173,9 @@ void main(){
  else if(k<5.5) tex=texture2D(steel,p*.21).rrr*2.7;
  else if(k==16.) tex=texture2D(timber,st).rgb*1.76;
  else if(k==17.) tex=texture2D(tenement,st).rgb*1.76;
- else if(k==18.) tex=texture2D(relief,st).rgb;
+ else if(k==53.) tex=.72+.73*texture2D(steel,p*.29).rrr;
  else if(k==19.) tex=texture2D(reef,p*.25).rgb*1.89;
- if(k==0.||k==16.||k==17.||k==18.||k==19.||k==3.||k==2.){
+ if(k==0.||k==16.||k==17.||k==53.||k==19.||k==3.||k==2.){
    vec2 grad=vec2(dFdx(tex.g),dFdy(tex.g));
    vec3 gradW=vec3(grad.x,grad.y,0.)*mat3(viewMatrix);
    N=normalize(N-gradW*.81);
@@ -210,14 +209,10 @@ void main(){
  float face=max(dot(view,N),0.);
  float cone=.34+.56*smoothstep(.59,.994,dot(-view,eyeDir));
  result+=lamp*base*vec3(.69,.83,.78)*cone*(.17+face*.95)/(1.+.011*dist*dist);
- vec3 b=chime-w;
- float rad=length(b);
- float gold=(1.-smoothstep(0.,5.,length(b.xz)-max(0.,b.y*.22)))*smoothstep(-2.,1.,b.y)*(1.-smoothstep(2.,17.,b.y));
- result+=base*vec3(1.65,1.02,.38)*gold*(.5+.5*N.y);
- result+=vec3(.54,.33,.12)*gold*.24;
- // The hanging bell paints broken rings of amber on the road below it.
- float ring=length(b.xz)+.21*warp.x+.065*sin(time*1.5+w.z*3.);
- result+=base*vec3(1.12,.68,.26)*gold*lit*max(0.,N.y)*(.2+caustic)*(.3+exp(-abs(ring-2.47)*8.));
+ vec3 b=stationPos-w;
+ float rad=length(b*vec3(1.,.61,1.));
+ float shaft=(1.-smoothstep(0.,5.,length(b.xz)-max(0.,b.y*.22)))*smoothstep(-2.,1.,b.y)*(1.-smoothstep(2.,17.,b.y));
+ result+=stationColor*((base+.11)*shaft*(.5+.5*N.y)*(.81+.47*caustic)+base*.43*(1.-smoothstep(2.,9.,rad)));
  if(k==5.||k==2.)result+=vec3(.47,.44,.28)*(pow(max(dot(reflect(-view,N),sun),0.),18.)+.19*pow(1.-face,3.))*tex;
  if(k==5.)result+=base*.19;
  if(k==16.||k==17.){
@@ -225,11 +220,15 @@ void main(){
   result+=base*vec3(.49,.57,.55)*(.66+caustic*.79)*day;
   result*=weather;
  }
- if(k==18.){
+ if(k==53.){
+    result*=.45+.55*smoothstep(-.77,.66,N.y);
+    result+=base*vec3(.29,.22,.18)+vec3(.12,.24,.27)*pow(1.-face,3.);
+ }
+ if(k==54.){
    vec3 r=reflect(-view,N);
-   float shine=pow(max(0.,dot(r,normalize(vec3(-.48,.79,.5)))),6.);
-   result+=tex*vec3(1.14,.93,.74)*(.48+.81*shine+.28*caustic);
-   result+=vec3(.31,.22,.09)*pow(1.-face,3.);
+   float stripe=smoothstep(.64,.75,r.y)*(1.-smoothstep(.82,.88,r.y));
+   result=col*(.12+.52*face)+vec3(.14,.41,.57)*(pow(1.-face,3.)+.27*smoothstep(.36,.54,r.y)+stripe*.5);
+   result+=vec3(.83,1.,1.21)*pow(max(0.,dot(r,normalize(vec3(-.51,.64,.55)))),74.);
  }
  if(k==20.)result=vec3(1.59,.72,.19)*(.51+.68*mottling.g+.23*sin(st.y*2.8+time*.85));
  if(k==6.||k==12.)result=col*(.94+.06*sin(time*2.+w.x));
@@ -263,7 +262,7 @@ void main(){
    result+=vec3(.47,.65,.59)*(shimmer*.55+.22*pow(1.-face,4.))*scales.b;
    if(k==11.)result+=vec3(.16,.43,.36)*smoothstep(.74,.88,scales.g)*smoothstep(.45,.9,abs(st.y));
  }
- if(k>=22.){
+ if(k>=22.&&k<53.){
    vec3 ref=reflect(-view,N);
    float sheen=pow(max(0.,dot(ref,normalize(vec3(-.55,.75,-.35)))),9.);
    vec3 surface=texture2D(noiseTex,st*vec2(9.,6.)).rgb;
@@ -446,7 +445,8 @@ export function rendererFor(canvas) {
     burst: 0,
     rush: 0,
     eyeDir: new V(),
-    chime: new V(),
+    stationPos: new V(),
+    stationColor: new V(),
     sweep: -10,
     origin: new V(),
     density: 0.03,
@@ -457,7 +457,6 @@ export function rendererFor(canvas) {
     stucco: tile(stone),
     steel: tile(iron),
     shade,
-    relief: tile(relief),
     tenement: tile(tenement),
     timber: tile(timber),
     reef: tile(reef),
@@ -508,7 +507,8 @@ export function rendererFor(canvas) {
     ctx.fillRect(-131, -131, 262, 262);
     shade.needsUpdate = true;
     uniforms.water.value.fromArray(d.water);
-    uniforms.chime.value.fromArray(d.bell);
+    uniforms.stationPos.value.fromArray(d.station);
+    uniforms.stationColor.value.fromArray(d.accent);
     uniforms.density.value = d.mist;
     uniforms.day.value = d.light;
   }

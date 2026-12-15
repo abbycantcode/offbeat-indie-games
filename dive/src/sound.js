@@ -85,11 +85,12 @@ export class Hydrophone {
     src.start(t);
     src.stop(t + d + 0.02);
   }
-  bell(n) {
-    const f = [130.81, 174.61, 196][n];
-    [1, 2.01, 2.72, 4.17, 5.54].forEach((m, i) =>
-      this.tone(f * m, f * m * 0.986, 5.9 - i, 0.18 / (1 + i), 0.019),
+  pipe(n) {
+    const f = [255, 307, 383][n];
+    [1, 2, 3, 4].forEach((m, i) =>
+      this.tone(f * m, f * m * 1.003, 2.3, [0.19, 0.053, 0.036, 0.011][i], 0.12),
     );
+    this.tone(2170, 640, 1.1, 0.053, 0.084, 0, 0, true);
   }
   cue(k, n = 0) {
     switch (k) {
@@ -141,7 +142,7 @@ export class Hydrophone {
         break;
       case 'record':
         this.tone(2900, 141, 2, 0.36, 0.016, 0, 0.37, true);
-        this.bell(1);
+        this.tone(243, 94, 0.11, 0.24, 0.004);
         break;
       case 'eclipse':
         this.tone(84, 25, 10, 0.26, 1.67);
@@ -152,11 +153,12 @@ export class Hydrophone {
         this.tone(1900, 240, 3.7, 0.72, 0.06, 0, 0.21, true);
         break;
       case 'tone':
-        this.bell(n);
+        this.pipe(n);
         break;
       case 'clear':
       case 'done':
-        this.bell(k === 'clear' ? 0 : 1);
+        for (const t of [0, 0.32]) this.tone(161, 56, 0.51, 0.41 - t * 0.5, 0.009, t);
+        this.tone(1510, 264, 2.21, 0.42, 0.11, 0.03, 0, true);
         break;
       case 'knock':
         for (let t of [0, 0.37]) {

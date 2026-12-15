@@ -1,0 +1,13 @@
+Origin http://127.0.0.1:38611/ viewport 1280 720
+log Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+log OpenGL API OpenGL ES 3.0 (WebGL 2.0 (OpenGL ES 3.0 Chromium)) - Compatibility - Using Device: WebKit - WebKit WebGL
+log Build configuration: Emscripten 6.0.12, single-threaded, no GDExtension support.
+aim 0.07 0.603 1.51 Scavenge 100
+aim -0.42 0.501 16.14  100
+aim 0.0 0.502 8.54  100
+aim 0.01 0.512 1.58 Fit fuse 100
+First host stayed on wall
+Contact HP 100 -> 98
+PASS contact ramp 90
+PASS clear of roots
+PASS no JS/WASM/WebGL or network errors 69 requests

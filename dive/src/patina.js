@@ -119,34 +119,6 @@ export function archaeology(world, d, index, root, homes, shine, block) {
     flush();
   }
   if (typeof document !== 'undefined') homes.forEach(home);
-  const [bx, by, bz] = d.bell;
-  // A corroded riveted gantry with broken safety cables and seaweed snagged on the joints.
-  for (let j = -1; j <= 1; j += 2) {
-    const xx = bx + j * 6.76;
-    for (let i = 1; i < by + 7; i += 1.8) {
-      b.box(xx, i, bz + 1.39, 0.76, 0.62, 0.56, 0x604634, 2);
-      for (let a = 0; a < 4; a++)
-        b.rock(
-          xx + ((a % 2) - 0.5) * 0.44,
-          i + ((a >> 1) - 0.5) * 0.33,
-          bz + 1.68,
-          0.083,
-          0.084,
-          0.068,
-          brass,
-          5,
-        );
-      b.rock(xx + f(-0.3, 0.38), i, bz + 1.08, 0.48, 0.58, 0.4, rock, 19, 0.2, i);
-      weed(xx, i, bz + 1.67, f(0.68, 2.85));
-    }
-    for (let i = 0; i < 33; i++) {
-      let x = bx + f(-7, 7);
-      weed(x, by + 6.75, bz + 1.42 * j, f(0.3, 3.56));
-      b.rock(x, by + 6.51, bz + 1.36 * j, 0.28, 0.26, 0.18, rock, 19);
-    }
-  }
-  driftNet(bx + 6.7, by + 6, bz + 1.31, 10, -6, 8, 3.4);
-  driftNet(bx - 6.7, by + 6, bz - 1.28, -13.2, -6, -7.3, 3);
   for (let h of homes.slice(0, 4)) driftNet(h.p.x - 4.8, 10.2, h.p.z - 2, -11, 2.5, -2.5, 4.1);
   // Old gas lamps and bent roadside railings.
   for (let i = -3; i <= 3; i++) {
@@ -192,7 +164,7 @@ export function archaeology(world, d, index, root, homes, shine, block) {
     b.box(x, 1.67, z - 7, 0.074, 0.077, 6.15, iron, 2);
   }
   flush();
-  // Each district has a navigational silhouette visible from its own bell.
+  // Each district has a navigational silhouette visible from the station.
   if (index === 0) {
     for (let side of [-1, 1])
       for (let z of [-61, -31, 0, 41, 68]) {
@@ -244,7 +216,8 @@ export function archaeology(world, d, index, root, homes, shine, block) {
   } else if (index === 2) {
     for (let z = -70; z <= 69; z += 16) {
       for (let j of [-1, 1]) {
-        if (random() < 0.17) continue;
+        // Collidable spans stay fixed across renderers and foliage passes.
+        if ((j < 0 && (z === -38 || z === -22)) || (j > 0 && z === 26)) continue;
         block(j * 8, z, 1.8, 1.8, 13.7);
         b.tube(j * 8, 6.7, z, 0.9, 14, rock, 3);
         for (let i = 0; i < 13; i++) b.tube(j * 8, i + 1, z, 0.95, 0.093, rock, 3);
@@ -257,8 +230,10 @@ export function archaeology(world, d, index, root, homes, shine, block) {
       }
     }
   } else {
-    for (let z = -79; z <= 85; z += 19) {
-      const height = f(13, 22);
+    // Keep the established pipe clearances on the timed seal run.
+    const spans = [16.71, 18.75, 18.02, 17.29, 21.17, 14.09, 15.4, 18.05, 17.25];
+    for (const [i, height] of spans.entries()) {
+      const z = -79 + i * 19;
       for (let j of [-1, 1]) {
         block(j * 8, z, 2.52, 2.52, height + 0.93);
         b.tube(j * 8, height * 0.5, z, 1.27, height, rustColor(), 2);

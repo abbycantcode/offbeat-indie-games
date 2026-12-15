@@ -1,0 +1,11 @@
+{
+  "FileVersion": 3,
+  "Category": "Games",
+  "Description": "The Ossuary Line | Station environments and arrival sequences",
+  "Plugins": [
+    { "Name": "PythonScriptPlugin", "Enabled": true },
+    { "Name": "EditorScriptingUtilities", "Enabled": true },
+    { "Name": "SequencerScripting", "Enabled": true },
+    { "Name": "Interchange", "Enabled": true }
+  ]
+}

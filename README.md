@@ -1,12 +1,25 @@
-# Borrowed Air
+# Borrowed Air and The Ossuary Line
 
-[Play in your browser](https://borrowair.xf1l-labs.si/) · [Field guide](dive/README.md) · [Art and sound credits](dive/ART.md)
+| Game | Play in your browser | Download for Linux | Source and build guide |
+| --- | --- | --- | --- |
+| Borrowed Air | [Play Borrowed Air](https://borrowair.xf1l-labs.si/) | [Linux x86-64](https://github.com/abbycantcode/borrowed-air/releases/latest/download/Borrowed-Air-Linux-x86_64.tar.gz) | [Web](dive/README.md) · [Godot](native/README.md) |
+| The Ossuary Line | [Play The Ossuary Line](https://ossuary.xf1l-labs.si/) | [Linux x86-64](https://github.com/abbycantcode/borrowed-air/releases/latest/download/The-Ossuary-Line-Linux-x86_64.tar.gz) | [Web and shared campaign](ossuary/README.md) · [Godot](ossuary/linux/README.md) |
 
-Your breathing line fails above Bell Street. You have 60 seconds of air. Behind each lit window, someone is holding on to a pipe and breathing from the pocket of air under the ceiling.
+[GitHub Releases](https://github.com/abbycantcode/borrowed-air/releases/latest) also has both browser builds and ready-to-open Godot projects.
 
-![A hawksbill turtle swims underneath the bell on Bell Street](borrowed-air/bell-street.jpg)
+## Borrowed Air
+
+[Linux edition](native/README.md) · [Play in your browser](https://borrowair.xf1l-labs.si/) · [Field guide](dive/README.md) · [Art and sound credits](dive/ART.md)
+
+Your breathing line fails above Low Quay. You have 60 seconds of air. Behind each lit window, someone is holding on to a pipe and breathing from the pocket of air under the ceiling.
+
+![The rescue sub at Low Quay](borrowed-air/bell-street.jpg)
 
 Repair the air lines in four districts. Each of the 29 households has a reserve. Empty one and the pipe spits out two bubbles worth ten seconds each. You can give the air back. The dive log keeps the name.
+
+## Play on Linux
+
+Extract the Linux download and run `./Borrowed-Air.x86_64`. The standalone Linux edition includes the campaign and a free dive across four expanded districts. The [Linux guide](native/README.md) covers controls, graphics, saves and rebuilding from source.
 
 ## First dive
 

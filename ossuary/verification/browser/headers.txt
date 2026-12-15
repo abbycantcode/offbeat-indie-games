@@ -1,0 +1,24 @@
+https://ossuary.xf1l-labs.si/
+HTTP/2 200 
+content-type: text/html; charset=utf-8
+cache-control: public, max-age=0, must-revalidate
+x-content-type-options: nosniff
+referrer-policy: no-referrer
+https://ossuary.xf1l-labs.si/line.pck
+HTTP/2 200 
+content-type: application/octet-stream
+cache-control: public, max-age=0, must-revalidate
+referrer-policy: no-referrer
+x-content-type-options: nosniff
+https://ossuary.xf1l-labs.si/engine.bin
+HTTP/2 200 
+content-type: application/octet-stream
+x-content-type-options: nosniff
+cache-control: public, max-age=14400, must-revalidate
+referrer-policy: no-referrer
+https://ossuary.xf1l-labs.si/shell.js
+HTTP/2 200 
+content-type: application/javascript
+cache-control: public, max-age=14400, must-revalidate
+x-content-type-options: nosniff
+referrer-policy: no-referrer

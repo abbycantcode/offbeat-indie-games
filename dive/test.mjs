@@ -420,6 +420,9 @@ for (const [index, d] of districts.entries()) {
     },
     () => 0.58,
   );
+  const destination = s.jobs.at(-1);
+  assert.deepEqual(destination.p.toArray(), d.station, d.name + ' station must line up with the final job');
+  assert(d.result && d.accent.length === 3, d.name + ' missing station light or completion title');
   const group = new Group(),
     material = new MeshBasicMaterial();
   s.blocks = city({ material, shadow() {} }, d, index, group, s.homes, s.jobs).blocks;

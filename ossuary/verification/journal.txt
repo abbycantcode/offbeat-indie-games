@@ -1,0 +1,63 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+PASS Reject version mismatch
+PASS In-transit snapshot
+PASS No retry bonus
+PASS Train stopped at same point
+PASS Wing 1 loads
+PASS Position, lamps and syringe order
+PASS Inventory and equipped slot
+PASS Choir progress
+PASS Search and spent cases
+PASS Threats and sleepers
+PASS Puzzle
+PASS Loaded retry undoes loot and preserves roll
+PASS Wing 2 loads
+PASS Position, lamps and syringe order
+PASS Inventory and equipped slot
+PASS Choir progress
+PASS Search and spent cases
+PASS Threats and sleepers
+PASS Puzzle
+PASS Loaded retry undoes loot and preserves roll
+PASS Wing 3 loads
+PASS Position, lamps and syringe order
+PASS Inventory and equipped slot
+PASS Choir progress
+PASS Search and spent cases
+PASS Threats and sleepers
+PASS Puzzle
+PASS Prior registry save resets only wheels
+PASS Prior completed terminal remains cleared
+PASS Loaded retry undoes loot and preserves roll
+PASS Wing 4 loads
+PASS Position, lamps and syringe order
+PASS Inventory and equipped slot
+PASS Choir progress
+PASS Search and spent cases
+PASS Threats and sleepers
+PASS Puzzle
+PASS Loaded retry undoes loot and preserves roll
+PASS Wing 5 loads
+PASS Position, lamps and syringe order
+PASS Inventory and equipped slot
+PASS Choir progress
+PASS Search and spent cases
+PASS Threats and sleepers
+PASS Puzzle
+PASS Loaded retry undoes loot and preserves roll
+PASS Wing 6 loads
+PASS Position, lamps and syringe order
+PASS Inventory and equipped slot
+PASS Choir progress
+PASS Search and spent cases
+PASS Threats and sleepers
+PASS Puzzle
+PASS Loaded retry undoes loot and preserves roll
+PASS Reload in progress
+PASS Partial reserve consumed once
+PASS Death resumes the retry point
+PASS Intake Hall carries health on both sides
+PASS Intake Hall retry
+PASS Boss kill persists
+PASS Final leg
