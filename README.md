@@ -1,52 +1,43 @@
-# Borrowed Air and The Ossuary Line
+# Offbeat Indie Games
 
-| Game | Play in your browser | Download for Linux | Source and build guide |
-| --- | --- | --- | --- |
-| Borrowed Air | [Play Borrowed Air](https://borrowair.xf1l-labs.si/) | [Linux x86-64](https://github.com/abbycantcode/borrowed-air/releases/latest/download/Borrowed-Air-Linux-x86_64.tar.gz) | [Web](dive/README.md) · [Godot](native/README.md) |
-| The Ossuary Line | [Play The Ossuary Line](https://ossuary.xf1l-labs.si/) | [Linux x86-64](https://github.com/abbycantcode/borrowed-air/releases/latest/download/The-Ossuary-Line-Linux-x86_64.tar.gz) | [Web and shared campaign](ossuary/README.md) · [Godot](ossuary/linux/README.md) |
+Two first-person indie games for the browser and Linux. Play online, download a build, or open either project in Godot.
 
-[GitHub Releases](https://github.com/abbycantcode/borrowed-air/releases/latest) also has both browser builds and ready-to-open Godot projects.
+| Game | Play online | Browser download | Linux x86-64 | Editable project |
+| --- | --- | --- | --- | --- |
+| Borrowed Air | [Play](https://borrowair.xf1l-labs.si/) | [Web ZIP](https://github.com/abbycantcode/offbeat-indie-games/releases/latest/download/Borrowed-Air-Web.zip) | [Linux archive](https://github.com/abbycantcode/offbeat-indie-games/releases/latest/download/Borrowed-Air-Linux-x86_64.tar.gz) | [Godot ZIP](https://github.com/abbycantcode/offbeat-indie-games/releases/latest/download/Borrowed-Air-Godot.zip) |
+| The Ossuary Line | [Play](https://ossuary.xf1l-labs.si/) | [Web ZIP](https://github.com/abbycantcode/offbeat-indie-games/releases/latest/download/The-Ossuary-Line-Web.zip) | [Linux archive](https://github.com/abbycantcode/offbeat-indie-games/releases/latest/download/The-Ossuary-Line-Linux-x86_64.tar.gz) | [Godot ZIP](https://github.com/abbycantcode/offbeat-indie-games/releases/latest/download/The-Ossuary-Line-Godot.zip) |
+
+[All downloads and SHA-256 checksums](https://github.com/abbycantcode/offbeat-indie-games/releases/latest)
 
 ## Borrowed Air
 
-[Linux edition](native/README.md) · [Play in your browser](https://borrowair.xf1l-labs.si/) · [Field guide](dive/README.md) · [Art and sound credits](dive/ART.md)
-
-Your breathing line fails above Low Quay. You have 60 seconds of air. Behind each lit window, someone is holding on to a pipe and breathing from the pocket of air under the ceiling.
+Your breathing line fails above Low Quay. You have 60 seconds of air. Repair the relays across four flooded districts. You can borrow air from 29 households, but draining a reserve leaves the family without air. The dive log keeps their names.
 
 ![The rescue sub at Low Quay](borrowed-air/bell-street.jpg)
 
-Repair the air lines in four districts. Each of the 29 households has a reserve. Empty one and the pipe spits out two bubbles worth ten seconds each. You can give the air back. The dive log keeps the name.
+Choose **Start dive**, then **Enter water**. Swim with **WASD**, rise with **Space**, sink with **Q**, and hold **E** at an amber valve to borrow air. **X** gives air back. On a phone, rotate to landscape for the dive controls. The Linux edition adds free dives in four expanded districts, with unlimited air and peaceful wildlife.
 
-## Play on Linux
+[Web controls and source guide](dive/README.md) · [Linux controls and Godot build guide](native/README.md) · [Art and sound credits](dive/ART.md)
 
-Extract the Linux download and run `./Borrowed-Air.x86_64`. The standalone Linux edition includes the campaign and a free dive across four expanded districts. The [Linux guide](native/README.md) covers controls, graphics, saves and rebuilding from source.
+## The Ossuary Line
 
-## First dive
+West Bank has lost power. Drive the last train around a 1,344 m loop, restore six elevated stations, and get back before the Mycelial Tide takes your cab. Coal gets you moving fast but draws the Cantor. On foot, use noise to lure creatures away from the service wings.
 
-In a browser with WebGL 2, choose **Start dive** and **Enter water**. Headphones help you hear what’s behind you.
+![Arriving at the overgrown platform at Cistern](ossuary/verification/browser/desk-new-deck.jpg)
 
-**On a phone**, turn it sideways. Steer with the left stick and swipe to look. The rocker changes depth. Hold the crosshair to fire and drag it to aim. The [touch controls](dive/README.md#touch-controls) include a hand that appears near a valve.
+Choose **Begin Journey**. Press **E** to drive, brake, disembark, or use a relay. Press **F** to switch power in the cab or toggle the flashlight on foot. The Linux edition includes controller support. The browser edition supports landscape touch controls. **Transmission** plays a short in-engine film from the title screen.
 
-**On a keyboard**, swim with WASD. Move the mouse or use the arrow keys to look around. Space takes you up and Q takes you down. The diamond points to the next relay. Hold E by an amber wheel to borrow air. Release at 16 seconds to leave the family its reserve.
+[Campaign, controls, and web build guide](ossuary/README.md) · [Linux controls and Godot build guide](ossuary/linux/README.md) · [Art and audio credits](ossuary/linux/CREDITS.md)
 
-Press M to pause and mark a house on the chart. The field manual in the pause menu covers sonar, pulses and decoys. The wildlife journal opens with J.
+[Blender models and station scenes](https://github.com/abbycantcode/offbeat-indie-games/releases/latest/download/The-Ossuary-Line-Blender.zip) · [Unreal environment scenes](https://github.com/abbycantcode/offbeat-indie-games/releases/latest/download/The-Ossuary-Line-Unreal-Scenes.zip)
 
-## Run locally
+## Run or edit locally
 
-Use Node.js, npm and a POSIX shell. The following commands build the game and start a local static server with Python 3.
+- **Linux** — Extract the archive and run the included executable. Borrowed Air requires a Vulkan driver.
+- **Browser** — Extract the Web ZIP into its own folder, run `python3 -m http.server 8000 --bind 127.0.0.1` there, then open [localhost:8000](http://127.0.0.1:8000/) in a WebGL 2 browser.
+- **Godot** — Extract the Godot ZIP, import its `project.godot` in Godot 4.8, and press **F5**. The editor snapshots use separate save profiles.
 
-```sh
-cd dive
-npm ci
-npm test
-npm run build
-python3 -m http.server 8139 --bind 127.0.0.1 --directory ../borrowed-air
-```
-
-Open [localhost](http://127.0.0.1:8139/). The build writes a single JavaScript bundle into `borrowed-air/`. That directory contains everything a static host needs. Never serve the repository root.
-
-## Privacy
-
-The game saves progress, sightings and preferences in this browser. Clearing site data erases the save. The game has no accounts, analytics scripts, remote saves or multiplayer service. The hosting provider handles the web requests that deliver the files.
-
-[The development notes](dive/README.md#adding-a-district) explain how to add a district and test a route.
+| Game | Browser source | Native source |
+| --- | --- | --- |
+| Borrowed Air | [Game and build scripts](dive/) · [Static site](borrowed-air/) | [Godot project and asset generators](native/) |
+| The Ossuary Line | [Browser shell](ossuary/web/) · [Godot campaign](ossuary/game/) | [Godot desktop source and build scripts](ossuary/linux/) |

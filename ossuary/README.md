@@ -12,7 +12,7 @@ Open [The Ossuary Line](https://ossuary.xf1l-labs.si/) in a WebGL 2 browser. Rot
 
 Watch the passenger train pass on the approach to Cistern. On the platform, look for Rosette's moving gills and the uneven gait of Brine. Each of the seven stops has a short arrival shot. Use **Settings** to switch off the arrival shots or camera effects. The game adjusts 3D resolution as you play. On slower devices, try **Low resolution**.
 
-To run a local copy, extract the [browser build](https://github.com/abbycantcode/borrowed-air/releases/latest/download/The-Ossuary-Line-Web.zip) into `dist/`, or build it from source below. Serve `dist/` from the repository root.
+To run a local copy, extract the [browser build](https://github.com/abbycantcode/offbeat-indie-games/releases/latest/download/The-Ossuary-Line-Web.zip) into `dist/`, or build it from source below. Serve `dist/` from the repository root.
 
 ```sh
 python3 -m http.server 8152 --bind 127.0.0.1 --directory dist

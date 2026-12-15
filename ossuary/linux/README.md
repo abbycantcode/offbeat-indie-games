@@ -6,7 +6,7 @@
 
 ## Play
 
-Extract the [Linux x86-64 download](https://github.com/abbycantcode/borrowed-air/releases/latest/download/The-Ossuary-Line-Linux-x86_64.tar.gz) and open `The-Ossuary-Line.x86_64`. The portable archive contains the player guide, launcher installer, checksums and license notices. Run `./install.sh` from the extracted folder to add an Applications menu entry.
+Extract the [Linux x86-64 download](https://github.com/abbycantcode/offbeat-indie-games/releases/latest/download/The-Ossuary-Line-Linux-x86_64.tar.gz) and open `The-Ossuary-Line.x86_64`. The portable archive contains the player guide, launcher installer, checksums and license notices. Run `./install.sh` from the extracted folder to add an Applications menu entry.
 
 The native Godot 4.8 build runs the original campaign with a desktop interface. Linux saves use their own profile. The published web edition and browser saves are independent.
 
@@ -41,11 +41,11 @@ Each time the cab stops, a brief shot connects a detail in Vale’s transmission
 
 ![The line reopens at West Bank](verification/west-bank.jpg)
 
-The [Blender files](atelier/README.md) include a 47-module modelling library and seven assembled station scenes with animated cameras. Get the [Blender archive](https://github.com/abbycantcode/borrowed-air/releases/latest/download/The-Ossuary-Line-Blender.zip) or the [Unreal scene archive](https://github.com/abbycantcode/borrowed-air/releases/latest/download/The-Ossuary-Line-Unreal-Scenes.zip).
+The [Blender files](atelier/README.md) include a 47-module modelling library and seven assembled station scenes with animated cameras. Get the [Blender archive](https://github.com/abbycantcode/offbeat-indie-games/releases/latest/download/The-Ossuary-Line-Blender.zip) or the [Unreal scene archive](https://github.com/abbycantcode/offbeat-indie-games/releases/latest/download/The-Ossuary-Line-Unreal-Scenes.zip).
 
 ## Edit in Godot
 
-Extract the [editable Godot project](https://github.com/abbycantcode/borrowed-air/releases/latest/download/The-Ossuary-Line-Godot.zip), import its `project.godot` in Godot 4.8 and press F5. This independent snapshot uses the profile `The Ossuary Line - Editor` to keep editor playtests separate from the installed game. The native scripts, shaders, sounds and 3D models are all included. Regenerate this archive with `./editor-pack.sh` after building.
+Extract the [editable Godot project](https://github.com/abbycantcode/offbeat-indie-games/releases/latest/download/The-Ossuary-Line-Godot.zip), import its `project.godot` in Godot 4.8 and press F5. This independent snapshot uses the profile `The Ossuary Line - Editor` to keep editor playtests separate from the installed game. The native scripts, shaders, sounds and 3D models are all included. Regenerate this archive with `./editor-pack.sh` after building.
 
 ## Build
 

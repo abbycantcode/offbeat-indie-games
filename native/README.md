@@ -1,6 +1,6 @@
 # Borrowed Air for Linux
 
-[Download Borrowed Air for Linux](https://github.com/abbycantcode/borrowed-air/releases/latest/download/Borrowed-Air-Linux-x86_64.tar.gz), extract the archive and open `Borrowed-Air.x86_64`. The executable contains the Godot runtime and all game data. It runs offline on x86-64 Linux with a Vulkan graphics driver. You can copy the executable on its own.
+[Download Borrowed Air for Linux](https://github.com/abbycantcode/offbeat-indie-games/releases/latest/download/Borrowed-Air-Linux-x86_64.tar.gz), extract the archive and open `Borrowed-Air.x86_64`. The executable contains the Godot runtime and all game data. It runs offline on x86-64 Linux with a Vulkan graphics driver. You can copy the executable on its own.
 
 ```sh
 ./Borrowed-Air.x86_64
@@ -59,7 +59,7 @@ Progress lives in `$XDG_DATA_HOME/godot/app_userdata/Borrowed Air/logbook.cfg`, 
 
 ## Rebuilding
 
-To edit immediately, extract the [editable Godot project](https://github.com/abbycantcode/borrowed-air/releases/latest/download/Borrowed-Air-Godot.zip), import `project.godot` in Godot 4.8 and press F5. The editor snapshot uses its own save profile.
+To edit immediately, extract the [editable Godot project](https://github.com/abbycantcode/offbeat-indie-games/releases/latest/download/Borrowed-Air-Godot.zip), import `project.godot` in Godot 4.8 and press F5. The editor snapshot uses its own save profile.
 
 The build uses Godot 4.8 stable with its matching Linux x86-64 release template, Node.js and npm, Python 3 with NumPy and SciPy, FFmpeg, Bash and standard Linux utilities. From the repository root run the following.
 
